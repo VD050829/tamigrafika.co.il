@@ -93,6 +93,16 @@
     #mobNav button.on{color:var(--gold);background:#fffaf0}
     details.coll button,.styles button{padding:10px 8px;font-size:14px}
   }
+
+  #saveBox{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:none;align-items:center;justify-content:center;padding:12px}
+  #saveBox.on{display:flex}
+  #saveBox .sb{background:#fff;border-radius:16px;width:min(520px,96vw);max-height:92vh;overflow:auto;padding:16px;text-align:center}
+  #saveBox h2{margin:0 0 4px;color:var(--blue-d);font-size:20px}
+  #sbName{font-size:12px;color:#888;margin-bottom:8px;word-break:break-all}
+  #sbPrev img{max-width:100%;max-height:45vh;border-radius:8px;box-shadow:0 2px 12px rgba(0,0,0,.15);-webkit-touch-callout:default;user-select:auto}
+  #sbPrev.sbFile{font-size:22px;padding:24px;background:#f4fafd;border-radius:12px}
+  #sbHint{font-size:14px;margin:10px 0;line-height:1.5;background:#fffaf0;border:1px solid #ecd9a0;border-radius:10px;padding:8px}
+  #saveBox .sb button{display:block;width:100%;margin:6px 0;padding:12px;font-size:16px}
 </style>
 </head>
 <body>
@@ -486,6 +496,15 @@
   <button onclick="mobSheet(null);openFontPicker()"><b>🔤</b>גופנים</button>
   <button data-s="sheetDl" onclick="mobSheet('sheetDl',this)"><b>⬇</b>הורדה</button>
 </nav>
+<div id="saveBox" onclick="if(event.target===this)closeSaveBox()"><div class="sb">
+  <h2>✅ העיצוב מוכן</h2>
+  <div id="sbName"></div>
+  <div id="sbPrev"></div>
+  <div id="sbHint"></div>
+  <button class="main" id="sbShare">📤 שיתוף / שמירה לגלריה</button>
+  <button class="main" id="sbDl">⬇ הורדה למכשיר</button>
+  <button onclick="closeSaveBox()">סגירה</button>
+</div></div>
 <footer>עושים קסמים בעיצובים | <b>תמי בנימין</b> · Giftbytami.com</footer>
 
 <script>
@@ -818,9 +837,33 @@ async function saveBlob(blob, name){
       if(e && e.code==='rate_limited'){ alert('רגע… נסי שוב בעוד כמה שניות.'); return; }
     }
   }
-  const url=URL.createObjectURL(blob), a=document.createElement('a'); a.href=url; a.download=name;
-  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),5000);
+  showSaveBox(blob, name);
 }
+const isTouch = ()=> matchMedia('(pointer:coarse)').matches || /iPhone|iPad|Android/i.test(navigator.userAgent);
+let _sbUrl=null;
+function anchorDownload(url,name){ const a=document.createElement('a'); a.href=url; a.download=name; a.rel='noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+function showSaveBox(blob, name){
+  closeSaveBox();
+  _sbUrl=URL.createObjectURL(blob);
+  const isImg=/^image\//.test(blob.type), box=document.getElementById('saveBox');
+  document.getElementById('sbName').textContent=name;
+  const prev=document.getElementById('sbPrev'); prev.innerHTML='';
+  if(isImg){
+    const fr=new FileReader(); fr.onload=()=>{ const im=document.createElement('img'); im.src=fr.result; im.alt=name; prev.appendChild(im); }; fr.readAsDataURL(blob);
+  } else { prev.textContent = /pdf/.test(blob.type) ? '📄 קובץ PDF מוכן' : '📦 הקובץ מוכן'; prev.className='sbFile'; }
+  if(isImg) prev.className='';
+  document.getElementById('sbHint').innerHTML = isImg
+    ? (isTouch() ? '📱 <b>הכי בטוח בטלפון:</b> לחיצה ארוכה על התמונה ← <b>"שמירה בתמונות"</b> / <b>"הורדת תמונה"</b>.' : '💻 אם ההורדה לא התחילה: קליק ימני על התמונה ← <b>"שמירת תמונה בשם"</b>.')
+    : 'אם ההורדה לא התחילה, לחצי על "📤 שיתוף / שמירה" ובחרי "שמירה בקבצים".';
+  const file=new File([blob],name,{type:blob.type});
+  const canShare=!!(navigator.canShare && navigator.canShare({files:[file]}));
+  const sh=document.getElementById('sbShare'); sh.style.display=canShare?'block':'none';
+  sh.onclick=async()=>{ try{ await navigator.share({files:[file],title:name}); }catch(e){} };
+  document.getElementById('sbDl').onclick=()=>anchorDownload(_sbUrl,name);
+  box.classList.add('on');
+  if(!isTouch()) anchorDownload(_sbUrl,name); // במחשב מנסים להוריד מיד
+}
+function closeSaveBox(){ document.getElementById('saveBox').classList.remove('on'); if(_sbUrl){ const u=_sbUrl; setTimeout(()=>URL.revokeObjectURL(u),60000); _sbUrl=null; } }
 function downloadURL(url, name){
   if(url.startsWith('data:')) return saveBlob(dataToBlob(url), name);
   fetch(url).then(r=>r.blob()).then(b=>saveBlob(b,name));
