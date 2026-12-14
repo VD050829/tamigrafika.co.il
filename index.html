@@ -103,6 +103,10 @@
   #sbPrev.sbFile{font-size:22px;padding:24px;background:#f4fafd;border-radius:12px}
   #sbHint{font-size:14px;margin:10px 0;line-height:1.5;background:#fffaf0;border:1px solid #ecd9a0;border-radius:10px;padding:8px}
   #saveBox .sb button{display:block;width:100%;margin:6px 0;padding:12px;font-size:16px}
+  .embCard{display:flex;gap:10px;align-items:center;border:1px solid #e3eef4;border-radius:10px;padding:6px;margin:6px 0;background:#fff}
+  .embCard img{width:64px;height:64px;object-fit:contain;border-radius:8px;background:#fafafa}
+  .embCard b{display:block;font-size:15px} .embCard small{color:#888;font-size:12px}
+  .embBtns button{padding:4px 7px;font-size:12px;margin:2px}
 </style>
 </head>
 <body>
@@ -210,10 +214,20 @@
     <div id="panelEmb" style="display:none">
       <h3 style="margin-top:0">🧵 רקמה</h3>
       <p class="hint">קבצי רקמה למכונה (EXP / PES / DST)</p>
+      <details class="coll" open><summary>✡️ יודאיקה וברסלב <span class="cnt">3 קבצים</span></summary>
+        <div class="embCard"><img src="files/emb/magen-david.png" alt="✡️ מגן דוד" loading="lazy"><div><b>✡️ מגן דוד</b><small>6.1×7 ס״מ · סאטן · צבע אחד</small><div class="embBtns"><button onclick="downloadURL('files/emb/magen-david.exp','magen-david.exp')">EXP</button><button onclick="downloadURL('files/emb/magen-david.pes','magen-david.pes')">PES</button><button onclick="downloadURL('files/emb/magen-david.dst','magen-david.dst')">DST</button><button onclick="downloadURL('files/emb/magen-david.jef','magen-david.jef')">JEF</button></div></div></div>
+        <div class="embCard"><img src="files/emb/148.png" alt="🔢 148" loading="lazy"><div><b>🔢 148</b><small>8.5×4 ס״מ · מילוי · צבע אחד</small><div class="embBtns"><button onclick="downloadURL('files/emb/148.exp','148.exp')">EXP</button><button onclick="downloadURL('files/emb/148.pes','148.pes')">PES</button><button onclick="downloadURL('files/emb/148.dst','148.dst')">DST</button><button onclick="downloadURL('files/emb/148.jef','148.jef')">JEF</button></div></div></div>
+        <div class="embCard"><img src="files/emb/hamsa.png" alt="🪬 חמסה" loading="lazy"><div><b>🪬 חמסה</b><small>6.8×7.7 ס״מ · 3 צבעים</small><div class="embBtns"><button onclick="downloadURL('files/emb/hamsa.dst','hamsa.dst')">DST</button><button onclick="downloadURL('files/emb/hamsa.exp','hamsa.exp')">EXP</button><button onclick="downloadURL('files/emb/hamsa.pes','hamsa.pes')">PES</button><button onclick="downloadURL('files/emb/hamsa.jef','hamsa.jef')">JEF</button></div></div></div>
+        <p class="hint">DST – מכונות תעשייתיות (טג׳ימה, ברוטר, SWF, ריקומה) · EXP – ברנינה · PES – אחים · JEF – ג׳נומה. מומלץ לתפור ניסיון על בד שאריות לפני העבודה.</p>
+      </details>
       <details class="coll"><summary>🔤 שמות ואותיות <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
       <details class="coll"><summary>⭐ סמלים ואייקונים <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
       <details class="coll"><summary>🕎 חגים <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
-      <details class="coll"><summary>👶 תינוקות וילדים <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
+      <details class="coll" open><summary>👶 תינוקות וילדים <span class="cnt">3 קבצים</span></summary>
+        <div class="embCard"><img src="files/emb/teddy-bear.png" alt="🧸 דובי" loading="lazy"><div><b>🧸 דובי</b><small>4.4×7.5 ס״מ · 3 צבעים</small><div class="embBtns"><button onclick="downloadURL('files/emb/teddy-bear.dst','teddy-bear.dst')">DST</button><button onclick="downloadURL('files/emb/teddy-bear.exp','teddy-bear.exp')">EXP</button><button onclick="downloadURL('files/emb/teddy-bear.pes','teddy-bear.pes')">PES</button><button onclick="downloadURL('files/emb/teddy-bear.jef','teddy-bear.jef')">JEF</button></div></div></div>
+        <div class="embCard"><img src="files/emb/baby-stroller.png" alt="👶 עגלת תינוק" loading="lazy"><div><b>👶 עגלת תינוק</b><small>5.9×6.3 ס״מ · 4 צבעים</small><div class="embBtns"><button onclick="downloadURL('files/emb/baby-stroller.dst','baby-stroller.dst')">DST</button><button onclick="downloadURL('files/emb/baby-stroller.exp','baby-stroller.exp')">EXP</button><button onclick="downloadURL('files/emb/baby-stroller.pes','baby-stroller.pes')">PES</button><button onclick="downloadURL('files/emb/baby-stroller.jef','baby-stroller.jef')">JEF</button></div></div></div>
+        <div class="embCard"><img src="files/emb/pacifier.png" alt="🍼 מוצץ" loading="lazy"><div><b>🍼 מוצץ</b><small>5.4×5.2 ס״מ · 3 צבעים</small><div class="embBtns"><button onclick="downloadURL('files/emb/pacifier.dst','pacifier.dst')">DST</button><button onclick="downloadURL('files/emb/pacifier.exp','pacifier.exp')">EXP</button><button onclick="downloadURL('files/emb/pacifier.pes','pacifier.pes')">PES</button><button onclick="downloadURL('files/emb/pacifier.jef','pacifier.jef')">JEF</button></div></div></div>
+      </details>
       <details class="coll"><summary>🏢 לוגואים ומיתוג <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
     </div>
     <div id="panelCol" style="display:none">
