@@ -62,7 +62,7 @@
   .namebox{background:#FFF9E8;border:1px solid #ecd9a0;border-radius:10px;padding:10px;margin-bottom:8px}
   .namebox input[type=text],.namebox textarea{width:100%;border:1px solid #cfe3ee;border-radius:6px;padding:6px;font-family:inherit;font-size:14px}
   .namebox .row label{min-width:36px}
-  .tabs{display:flex;gap:4px;margin-bottom:8px}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:8px}
   .tab{flex:1;font-weight:700}
   .tab.on{background:var(--gold);color:#fff;border-color:var(--gold)}
   details.coll{border:1px solid #e3eef4;border-radius:10px;padding:8px;margin:6px 0;background:#fbfdfe}
@@ -151,7 +151,70 @@
   <aside id="sheetTpl">
     <div class="tabs">
       <button id="tabGen" class="tab on" onclick="showTab('gen')">🧰 כללי</button>
-      <button id="tabCol" class="tab" onclick="showTab('col')">🎁 קולקציות</button>
+      <button id="tabCol" class="tab" onclick="showTab('col')">🎁 הדפסה</button>
+      <button id="tabPub" class="tab" onclick="showTab('pub')">📣 פרסום</button>
+      <button id="tab3d" class="tab" onclick="showTab('3d')">🧊 תלת ממד</button>
+      <button id="tabLaser" class="tab" onclick="showTab('laser')">🔦 לייזר</button>
+      <button id="tabEmb" class="tab" onclick="showTab('emb')">🧵 רקמה</button>
+    </div>
+    <div id="panelPub" style="display:none">
+      <h3 style="margin-top:0">📣 תבניות לפרסום</h3>
+      <details class="coll" open>
+        <summary>📱 רשתות חברתיות <span class="cnt">9 תבניות</span></summary>
+        <div class="sub">אינסטגרם</div>
+        <button onclick="pubIgSquare()">⬛ פוסט ריבועי – הכרזה</button>
+        <button onclick="pubIgTip()">💡 פוסט לאורך – טיפ</button>
+        <button onclick="tplSale()">🏷 פוסט מבצע</button>
+        <div class="sub">פייסבוק</div>
+        <button onclick="pubFb()">📘 פוסט פייסבוק</button>
+        <div class="sub">סטורי – אינסטגרם ופייסבוק</div>
+        <button onclick="pubStory()">✨ סטורי "חדש אצלנו"</button>
+        <button onclick="tplReview()">💬 סטורי המלצה</button>
+        <div class="sub">קרוסלה (שקף אחרי שקף)</div>
+        <button onclick="pubCar(1)">1️⃣ שקף פתיחה</button>
+        <button onclick="pubCar(2)">2️⃣ שקף תוכן</button>
+        <button onclick="pubCar(3)">3️⃣ שקף סיום</button>
+        <p class="hint">קרוסלה: מעצבים כל שקף, מורידים, ועוברים לשקף הבא.</p>
+      </details>
+      <details class="coll">
+        <summary>📄 פליירים <span class="cnt">4 תבניות</span></summary>
+        <button onclick="tplWorkshop()">🎨 פלייר לסדנה – לרשתות</button>
+        <button onclick="pubFlyerA4()">🖨 פלייר לסדנה – A4 להדפסה</button>
+        <button onclick="pubFileFlyer()">💾 פלייר לקובץ / מוצר דיגיטלי</button>
+        <button onclick="pubProductFlyer()">🎁 פלייר למוצר / מתנה</button>
+      </details>
+      <details class="coll">
+        <summary>🧾 הצעת מחיר <span class="cnt">1 תבנית</span></summary>
+        <button onclick="pubQuote()">🧾 הצעת מחיר A4</button>
+        <p class="hint">מחליפים את הפרטים בלחיצה כפולה על כל טקסט, ומורידים PDF.</p>
+      </details>
+    </div>
+    <div id="panel3d" style="display:none">
+      <h3 style="margin-top:0">🧊 תלת ממד</h3>
+      <p class="hint">קבצים מוכנים להדפסה בתלת ממד (STL / 3MF)</p>
+      <details class="coll"><summary>🔑 מחזיקי מפתחות <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
+      <details class="coll"><summary>🏷 שלטים ושמות <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
+      <details class="coll"><summary>🪴 עציצים ומעמדים <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
+      <details class="coll"><summary>🕎 קישוטים לחגים <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
+      <details class="coll"><summary>🎉 מתנות לאירועים <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
+    </div>
+    <div id="panelLaser" style="display:none">
+      <h3 style="margin-top:0">🔦 לייזר</h3>
+      <p class="hint">קבצים לחיתוך וחריטה בלייזר (SVG / DXF)</p>
+      <details class="coll"><summary>🪵 חריטה על עץ <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
+      <details class="coll"><summary>✂️ שמות ושלטים לחיתוך <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
+      <details class="coll"><summary>📦 קופסאות ומארזים <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
+      <details class="coll"><summary>🕎 קישוטים לחגים <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
+      <details class="coll"><summary>☕ חריטה על כוסות ובקבוקים <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
+    </div>
+    <div id="panelEmb" style="display:none">
+      <h3 style="margin-top:0">🧵 רקמה</h3>
+      <p class="hint">קבצי רקמה למכונה (EXP / PES / DST)</p>
+      <details class="coll"><summary>🔤 שמות ואותיות <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
+      <details class="coll"><summary>⭐ סמלים ואייקונים <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
+      <details class="coll"><summary>🕎 חגים <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
+      <details class="coll"><summary>👶 תינוקות וילדים <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
+      <details class="coll"><summary>🏢 לוגואים ומיתוג <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
     </div>
     <div id="panelCol" style="display:none">
       <details class="coll" open>
@@ -386,11 +449,9 @@
       <p class="hint">קולקציות נוספות (חגים, אירועים) יתווספו כאן.</p>
     </div>
     <div id="panelGen">
-    <h3>תבניות התחלה</h3>
-    <button onclick="tplSale()">🏷 פוסט מבצע</button>
-    <button onclick="tplWorkshop()">🎨 פוסט סדנה</button>
-    <button onclick="tplReview()">💬 סטורי המלצה</button>
+    <h3>תבנית מהירה</h3>
     <button onclick="tplMug()">☕ כוס עם שם</button>
+    <p class="hint">תבניות לרשתות ולפליירים – בלשונית 📣 פרסום.</p>
 
 
     <h3>🎨 סגנון (גופנים + צבעים + קישוטים)</h3>
@@ -1125,10 +1186,10 @@ async function sCard(){
 }
 
 function showTab(t){
-  document.getElementById('panelGen').style.display = t==='gen'?'block':'none';
-  document.getElementById('panelCol').style.display = t==='col'?'block':'none';
-  document.getElementById('tabGen').classList.toggle('on', t==='gen');
-  document.getElementById('tabCol').classList.toggle('on', t==='col');
+  [['gen','Gen'],['col','Col'],['pub','Pub'],['3d','3d'],['laser','Laser'],['emb','Emb']].forEach(([k,n])=>{
+    document.getElementById('panel'+n).style.display = t===k?'block':'none';
+    document.getElementById('tab'+n).classList.toggle('on', t===k);
+  });
 }
 
 
@@ -2088,6 +2149,131 @@ document.getElementById('sheetTpl').addEventListener('click',e=>{
   setTimeout(()=>mobSheet(null),350);
 });
 document.getElementById('sheetDl').addEventListener('click',e=>{ if(e.target.closest('button')) setTimeout(()=>mobSheet(null),300); });
+
+// ================= תבניות לפרסום =================
+const RR=(x,y,w,h,role,ex={})=>{ const r=new fabric.Rect({left:x,top:y,width:w,height:h,role,...ex}); canvas.add(r); return r; };
+async function pubIgSquare(){
+  startTpl(1080,1080,'bg');
+  RR(0,0,1080,1080,'primary',{opacity:.12,selectable:true});
+  RR(70,70,940,940,'light',{rx:36,ry:36});
+  RR(70,70,940,940,'frame',{rx:36,ry:36,fill:'',stroke:'#C9A227',strokeWidth:5});
+  await T('✨ חדש אצלנו ✨',54,'Heebo','accent',250,{fontWeight:'bold'});
+  await T('כותרת גדולה\nשעוצרת את הגלילה',96,'Secular One','title',470);
+  await T('משפט קצר שמסביר מה מקבלים',48,'Assistant','text',680);
+  RR(290,790,500,100,'accent',{rx:50,ry:50});
+  await T('לפרטים בהודעה',44,'Heebo','onAccent',840,{fontWeight:'bold'});
+  await T('@שם_העסק',34,'Assistant','text',960);
+  finishTpl();
+}
+async function pubIgTip(){
+  startTpl(1080,1350,'light');
+  RR(0,0,1080,330,'primary');
+  await T('💡 טיפ של היום',90,'Secular One','onAccent',165);
+  await T('הכותרת של הטיפ\nבשתי שורות',74,'Secular One','title',480);
+  RR(140,620,800,6,'accent');
+  await T('1. צעד ראשון קצר וברור\n2. צעד שני קצר וברור\n3. צעד שלישי קצר וברור',52,'Assistant','text',850,{lineHeight:1.6});
+  await T('שמרי את הפוסט 🔖  |  @שם_העסק',40,'Heebo','accent',1230,{fontWeight:'bold'});
+  finishTpl();
+}
+async function pubFb(){
+  startTpl(1200,630,'bg');
+  RR(0,0,460,630,'primary');
+  canvas.add(new fabric.Circle({left:230,top:315,radius:150,originX:'center',originY:'center',role:'light'}));
+  await T('🎁',150,'Heebo','text',315,{left:230,width:300});
+  await T('כותרת לפוסט פייסבוק',66,'Secular One','title',200,{left:830,width:680});
+  await T('שורה או שתיים שמסבירות את ההצעה\nבמילים פשוטות',38,'Assistant','text',340,{left:830,width:680});
+  RR(640,450,380,86,'accent',{rx:43,ry:43});
+  await T('לפרטים נוספים',38,'Heebo','onAccent',493,{left:830,width:360,fontWeight:'bold'});
+  finishTpl();
+}
+async function pubStory(){
+  startTpl(1080,1920,'primary');
+  RR(80,300,920,1320,'light',{rx:50,ry:50});
+  await T('✨ חדש אצלנו ✨',70,'Secular One','onAccent',180);
+  RR(180,380,720,620,'bg',{rx:30,ry:30});
+  await T('📷\nכאן שמים תמונה\n(העלאת תמונה בלשונית עריכה)',44,'Assistant','text',690);
+  await T('שם המוצר / השירות',80,'Secular One','title',1150);
+  await T('משפט קצר שמסביר למה זה מיוחד',48,'Assistant','text',1290);
+  RR(240,1420,600,110,'accent',{rx:55,ry:55});
+  await T('שלחי הודעה 💬',50,'Heebo','onAccent',1475,{fontWeight:'bold'});
+  await T('@שם_העסק',42,'Heebo','onAccent',1760);
+  finishTpl();
+}
+async function pubCar(n){
+  startTpl(1080,1350, n===2?'light':'primary');
+  if(n===1){
+    await T('1/5',40,'Heebo','onAccent',90);
+    await T('5 דברים שכדאי\nלדעת על...',110,'Secular One','onAccent',560);
+    await T('החליקי ←',54,'Heebo','accent',1150,{fontWeight:'bold'});
+  } else if(n===2){
+    RR(0,0,1080,16,'accent');
+    canvas.add(new fabric.Circle({left:540,top:260,radius:90,originX:'center',originY:'center',role:'primary'}));
+    await T('1',100,'Secular One','onAccent',260);
+    await T('כותרת הנקודה',84,'Secular One','title',520);
+    await T('הסבר קצר של שתיים-שלוש שורות.\nכותבים בפשטות, כמו שמדברים\nעם חברה.',52,'Assistant','text',760,{lineHeight:1.5});
+    await T('←',70,'Heebo','accent',1200);
+  } else {
+    RR(90,220,900,900,'light',{rx:40,ry:40});
+    await T('אהבת? 💛',96,'Secular One','title',420);
+    await T('שמרי את הפוסט\nושתפי עם חברה',58,'Assistant','text',640,{lineHeight:1.4});
+    RR(240,850,600,110,'accent',{rx:55,ry:55});
+    await T('עקבי לעוד טיפים',48,'Heebo','onAccent',905,{fontWeight:'bold'});
+    await T('@שם_העסק',44,'Heebo','onAccent',1230);
+  }
+  finishTpl();
+}
+async function pubFlyerA4(){
+  startTpl(2480,3508,'light'); const u=2480/1080;
+  RR(0,0,2480,1100,'primary');
+  await T('סדנת ______',120*u,'Secular One','onAccent',440,{width:2200});
+  await T('חוויה יצירתית, מעשית ומהנה',54*u,'Assistant','onAccent',800,{width:2200});
+  await T('✅ מה עושים בסדנה\n✅ מה לוקחים הביתה\n✅ למי זה מתאים',56*u,'Assistant','text',1700,{width:2000,lineHeight:1.6});
+  RR(240,2300,2000,420,'bg',{rx:60,ry:60});
+  await T('📅 תאריך: ______   ⏰ שעה: ______\n📍 מיקום: ______   💰 מחיר: ______',46*u,'Heebo','title',2510,{width:1900,lineHeight:1.5});
+  RR(640,2900,1200,260,'accent',{rx:130,ry:130});
+  await T('להרשמה: 05X-XXXXXXX',52*u,'Heebo','onAccent',3030,{width:1150,fontWeight:'bold'});
+  await T('שם העסק',36*u,'Assistant','text',3370,{width:2000});
+  finishTpl();
+}
+async function pubFileFlyer(){
+  startTpl(1080,1350,'bg');
+  RR(60,60,960,1230,'light',{rx:40,ry:40});
+  RR(60,60,960,1230,'frame',{rx:40,ry:40,fill:'',stroke:'#C9A227',strokeWidth:5});
+  await T('💾 קובץ מוכן להורדה',56,'Heebo','accent',180,{fontWeight:'bold'});
+  await T('שם הקובץ',100,'Secular One','title',330);
+  RR(200,450,680,420,'bg',{rx:24,ry:24});
+  await T('📷 תמונת דוגמה',44,'Assistant','text',660);
+  await T('✔ פורמט: ______\n✔ גודל: ______\n✔ מתאים ל: ______',46,'Assistant','text',1010,{lineHeight:1.5});
+  RR(260,1150,560,96,'accent',{rx:48,ry:48});
+  await T('רק ___ ₪',50,'Heebo','onAccent',1198,{fontWeight:'bold'});
+  finishTpl();
+}
+async function pubProductFlyer(){
+  startTpl(1080,1350,'primary');
+  canvas.add(new fabric.Circle({left:540,top:520,radius:330,originX:'center',originY:'center',role:'light'}));
+  await T('📷\nתמונת המוצר',52,'Assistant','text',520);
+  await T('שם המוצר',100,'Secular One','onAccent',960);
+  await T('מתנה מושלמת ל______',50,'Assistant','onAccent',1080);
+  RR(290,1160,500,100,'accent',{rx:50,ry:50});
+  await T('להזמנות',48,'Heebo','onAccent',1210,{fontWeight:'bold'});
+  finishTpl();
+}
+async function pubQuote(){
+  startTpl(2480,3508,'light');
+  RR(0,0,2480,520,'primary');
+  await T('הצעת מחיר',285,'Secular One','onAccent',260,{width:2200});
+  await T('שם העסק  |  טלפון  |  מייל',114,'Assistant','text',680,{width:2200});
+  await T('לכבוד: __________     תאריך: __________',92,'Heebo','title',900,{width:2100});
+  RR(180,1060,2120,8,'accent');
+  await T('תיאור                              כמות        מחיר',110,'Heebo','title',1160,{width:2100,fontWeight:'bold'});
+  RR(180,1240,2120,4,'primary');
+  await T('פריט 1  ______________          ___         ___ ₪\n\nפריט 2  ______________          ___         ___ ₪\n\nפריט 3  ______________          ___         ___ ₪',102,'Assistant','text',1600,{width:2100,lineHeight:1.3});
+  RR(180,2060,2120,4,'primary');
+  await T('סה"כ לתשלום: ______ ₪ (כולל מע"מ)',104,'Secular One','title',2200,{width:2100});
+  await T('תנאי תשלום: ______\nזמן אספקה: ______\nההצעה בתוקף עד: ______',98,'Assistant','text',2650,{width:2100,lineHeight:1.5});
+  await T('חתימה: ____________',106,'Heebo','text',3200,{width:2100});
+  finishTpl();
+}
 </script>
 <div class="fpBack" id="fpBack" onclick="if(event.target===this)closeFontPicker()">
   <div class="fp">
