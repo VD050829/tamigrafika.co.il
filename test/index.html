@@ -681,7 +681,7 @@
       </div>
       <div class="rsStep" id="rs_media">
         <label class="main full" style="text-align:center;cursor:pointer;border-radius:8px">➕ הוספת סרטונים / תמונות<input type="file" accept="video/*,image/*" multiple style="display:none" onchange="rsAddFiles(this.files);this.value=''"></label>
-        <p class="hint">עד 10 קטעים. בכל סרטון קובעים מאיזו שנייה עד איזו שנייה הוא נכנס. מומלץ ריל של עד 60 שניות.</p>
+        <p class="hint">עד 10 קטעים ועד 5 דקות בסך הכול. כל סרטון נכנס באורך המלא שלו – ואם רוצים לקצר, קובעים מאיזו שנייה עד איזו שנייה.</p>
         <div id="rsClips"></div>
       </div>
       <div class="rsStep" id="rs_title">
@@ -721,7 +721,7 @@
       </div>
       <div class="rsStep" id="rs_exp">
         <button class="main full" onclick="rsExport()">🎬 יצירת הסרטון</button>
-        <p class="hint">הסרטון נוצר בזמן אמיתי – ריל של 30 שניות לוקח כ-30 שניות. השאירו את המסך פתוח עד הסוף.<br>מוזיקה מומלץ להוסיף באינסטגרם בזמן ההעלאה.</p>
+        <p class="hint">הסרטון נוצר בזמן אמיתי – סרטון של דקה לוקח כדקה, וסרטון של 5 דקות כ-5 דקות. השאירו את המסך פתוח עד הסוף.<br>מוזיקה מומלץ להוסיף באינסטגרם בזמן ההעלאה.</p>
       </div>
     </div>
   </div>
@@ -1336,24 +1336,26 @@ async function rsAddFiles(files){
       const v=document.createElement('video'); v.src=url; v.preload='auto'; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
       await new Promise(r=>{ v.onloadeddata=r; v.onerror=r; setTimeout(r,6000); });
       const d=isFinite(v.duration)&&v.duration>0?v.duration:5;
-      RS.clips.push({type:'video',file:f,url,el:v,full:d,in:0,out:Math.min(d,60)});
+      RS.clips.push({type:'video',file:f,url,el:v,full:d,in:0,out:Math.min(d,300)});
     } else if(/^image\//.test(f.type)){
       const im=new Image(); im.src=url; await new Promise(r=>{ im.onload=r; im.onerror=r; });
       RS.clips.push({type:'image',file:f,url,el:im,full:60,in:0,out:3});
     }
   }
-  rsRenderClips(); rsSeek(0);
+  rsCap(); rsRenderClips(); rsSeek(0);
 }
+const RS_MAX=300;
+function rsCap(){ let t=0, cut=false; RS.clips.forEach(c=>{ const room=RS_MAX-t; if(rsClipDur(c)>room){ c.out=c.in+Math.max(0.3,room); cut=true; } t+=rsClipDur(c); }); if(cut) alert('הריל יכול להיות עד 5 דקות – קיצרתי את הסוף כדי שייכנס.'); }
 function rsRenderClips(){
   const box=document.getElementById('rsClips');
   box.innerHTML=RS.clips.map((c,i)=>`<div class="rsClip"><span class="ic">${c.type==='video'?'🎬':'🖼'}</span><span class="nm">${i+1}. ${c.file.name.replace(/[<>&]/g,'')}</span>
     ${c.type==='video'
       ? `<label>משנייה <input type="number" step="0.1" min="0" max="${c.full.toFixed(1)}" value="${c.in.toFixed(1)}" onchange="rsClipSet(${i},'in',this.value)"></label><label>עד <input type="number" step="0.1" min="0" max="${c.full.toFixed(1)}" value="${c.out.toFixed(1)}" onchange="rsClipSet(${i},'out',this.value)"></label><small>(${c.full.toFixed(1)} שנ׳)</small>`
-      : `<label>שניות <input type="number" step="0.5" min="1" max="15" value="${c.out}" onchange="rsClipSet(${i},'out',this.value)"></label>`}
+      : `<label>שניות <input type="number" step="0.5" min="1" max="60" value="${c.out}" onchange="rsClipSet(${i},'out',this.value)"></label>`}
     <span><button onclick="rsMove(${i},-1)">▲</button><button onclick="rsMove(${i},1)">▼</button><button onclick="rsDel(${i})">✖</button></span></div>`).join('')
     || '<p class="hint">עדיין לא הוספתן חומרים.</p>';
 }
-function rsClipSet(i,k,v){ const c=RS.clips[i]; v=Math.max(0,Math.min(c.full,+v||0)); c[k]=v; if(c.out-c.in<0.3){ if(k==='in') c.in=Math.max(0,c.out-0.3); else c.out=Math.min(c.full,c.in+0.3); } rsRenderClips(); rsSeek(rsSegs().segs[i].a); }
+function rsClipSet(i,k,v){ const c=RS.clips[i]; v=Math.max(0,Math.min(c.full,+v||0)); c[k]=v; if(c.out-c.in<0.3){ if(k==='in') c.in=Math.max(0,c.out-0.3); else c.out=Math.min(c.full,c.in+0.3); } rsCap(); rsRenderClips(); rsSeek(rsSegs().segs[i].a); }
 function rsMove(i,d){ const j=i+d; if(j<0||j>=RS.clips.length) return; [RS.clips[i],RS.clips[j]]=[RS.clips[j],RS.clips[i]]; rsRenderClips(); rsSeek(0); }
 function rsDel(i){ const c=RS.clips[i]; if(c.type==='video') c.el.pause(); RS.clips.splice(i,1); rsRenderClips(); rsSeek(0); }
 
@@ -1558,7 +1560,7 @@ async function rsExport(){
   const mime=types.find(t=>{ try{ return MediaRecorder.isTypeSupported(t); }catch(e){ return false; } })||'';
   const tracks=[...rsCanvas.captureStream(30).getVideoTracks()];
   if(RS.dest && RS.clips.some(c=>c.type==='video')) tracks.push(...RS.dest.stream.getAudioTracks());
-  let rec; try{ rec=new MediaRecorder(new MediaStream(tracks), mime?{mimeType:mime,videoBitsPerSecond:8000000}:{videoBitsPerSecond:8000000}); }
+  let rec; try{ rec=new MediaRecorder(new MediaStream(tracks), (()=>{ const T=rsSegs().total, vb=T<=60?8000000:T<=180?5000000:4000000; return mime?{mimeType:mime,videoBitsPerSecond:vb}:{videoBitsPerSecond:vb}; })()); }
   catch(e){ alert('לא הצלחתי להתחיל ליצור סרטון בדפדפן הזה.'); return; }
   const chunks=[]; rec.ondataavailable=e=>{ if(e.data && e.data.size) chunks.push(e.data); };
   const stopped=new Promise(r=>rec.onstop=r);
