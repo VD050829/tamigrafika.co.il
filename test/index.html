@@ -158,7 +158,17 @@
     .rsPanel{overflow:visible;flex:none}
   }
 </style>
-</head>
+<style>
+#gate{position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#EAF6FD,#fff 60%,#FBF4DA);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Heebo',sans-serif;direction:rtl}
+#gate .gb{background:#fff;border:2px solid #C9A227;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.12)}
+#gate h2{margin:0 0 6px;color:#1b1b1b;font-size:24px}#gate p{color:#555;margin:6px 0 14px;line-height:1.5;font-size:15px}
+#gate input{width:100%;box-sizing:border-box;padding:13px;font-size:18px;border:2px solid #5BB7E8;border-radius:12px;text-align:center;direction:ltr;letter-spacing:1px}
+#gate button,#gate a.gbtn{display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:13px;font-size:17px;font-weight:700;border:0;border-radius:12px;background:#5BB7E8;color:#fff;cursor:pointer;text-decoration:none;font-family:inherit}
+#gate .gold{background:#C9A227}#gate .err{color:#c0392b;min-height:20px;font-size:14px;margin-top:6px}
+#gate .code{font-size:22px;font-weight:800;direction:ltr;background:#FBF4DA;border-radius:10px;padding:10px;margin-top:10px;user-select:all}
+#gateAdminBtn{position:fixed;bottom:12px;left:12px;z-index:9999;background:#C9A227;color:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:700;display:none;font-family:inherit}
+#gateLeft{position:fixed;bottom:12px;right:12px;z-index:9999;background:#fff;border:1px solid #5BB7E8;border-radius:20px;padding:6px 12px;font-size:13px;display:none}
+</style></head>
 <body>
 <header>
   <h1>✨ עושים קסמים <span>בעיצובים</span></h1>
@@ -438,6 +448,26 @@
         <button onclick="gSticker(PURIM_CFG)">🏷 מדבקה עגולה</button>
         <button onclick="gPouch(PURIM_CFG)">👝 פאוץ' / שקית</button>
         <button onclick="gPattern(PURIM_CFG)">🎉 דף דוגמה A4</button>
+      </details>
+      <details class="coll">
+        <summary>🌸 יום האישה ופורים 2027 <span class="cnt">6 תבניות</span></summary>
+        <button onclick="gMug(WOMENS_CFG)">☕ כוס</button>
+        <button onclick="gPouch(WOMENS_CFG)">👝 פאוץ'</button>
+        <button onclick="gCard(WOMENS_CFG)">💌 כרטיס</button>
+        <button onclick="gSticker(WOMENS_CFG)">🏷 מדבקה</button>
+        <button onclick="gKey(WOMENS_CFG)">🔑 מחזיק מפתחות</button>
+        <button onclick="gPattern(WOMENS_CFG)">🖼 דף דוגמה</button>
+      </details>
+      <details class="coll">
+        <summary>🤍 מיתוג שקט (שמנת ומרווה) <span class="cnt">8 תבניות</span></summary>
+        <button onclick="gMug(QUIET_CFG)">☕ כוס</button>
+        <button onclick="gPouch(QUIET_CFG)">👝 פאוץ'</button>
+        <button onclick="gCard(QUIET_CFG)">💌 כרטיס</button>
+        <button onclick="gSticker(QUIET_CFG)">🏷 מדבקה</button>
+        <button onclick="gKey(QUIET_CFG)">🔑 מחזיק מפתחות</button>
+        <button onclick="gPattern(QUIET_CFG)">🖼 דף דוגמה</button>
+        <button onclick="committeeQuote()">📄 הצעת מחיר לוועד עובדים</button>
+        <button onclick="committeeCatalog()">📚 מיני־קטלוג לוועד</button>
       </details>
       <details class="coll">
         <summary>🍄 מוס ופטריות <span class="cnt">6 תבניות</span></summary>
@@ -778,6 +808,8 @@ const PALETTES = [
   {name:'מוס ופטריות',      bg:'#F1EEDF', primary:'#55663A', accent:'#B5532E', title:'#2F3A1E', text:'#3A3F2C', light:'#FFFFFF', onAccent:'#FFFFFF'},
   {name:'משבצות צבעוניות',  bg:'#FFF4F8', primary:'#E0457B', accent:'#FF6B2C', title:'#2B3BB8', text:'#2A2540', light:'#FFFFFF', onAccent:'#FFFFFF'},
   {name:'אבקת פיות',        bg:'#F7F0FC', primary:'#B48FD9', accent:'#B8901C', title:'#5B3A8C', text:'#4A3D5C', light:'#FFFFFF', onAccent:'#FFFFFF'},
+  {name:'יום האישה ופורים', bg:'#FFF5F8', primary:'#C2548B', accent:'#C9A227', title:'#6B1F4B', text:'#4A2A3E', light:'#FFFFFF', onAccent:'#FFFFFF'},
+  {name:'מיתוג שקט',      bg:'#F6F0E6', primary:'#E8D9BC', accent:'#7D8F69', title:'#4A4234', text:'#5A5246', light:'#FFFDF8', onAccent:'#FFFFFF'},
   {name:'נקודות שמחות',     bg:'#FFFBF2', primary:'#F2545B', accent:'#2F7DE1', title:'#1F2A44', text:'#2B2B2B', light:'#FFFFFF', onAccent:'#FFFFFF'},
   {name:'יווני – סנטוריני',   bg:'#F7FAFD', primary:'#1D4E9E', accent:'#C9A227', title:'#123A7A', text:'#1E2B44', light:'#FFFFFF', onAccent:'#FFFFFF'},
   {name:'יווני – כרתים', bg:'#F6F0E3', primary:'#6B7B3A', accent:'#C0603A', title:'#3E4A1F', text:'#3B3426', light:'#FFFDF7', onAccent:'#FFFFFF'},
@@ -2503,6 +2535,47 @@ function dotsSVG(w,h,seed,u){
     s+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${k.toFixed(1)}" fill="${cols[Math.floor(r()*cols.length)]}"/>`; }
   return svgWrap(w,h,s);
 }
+
+function womensSVG(w,h,seed,u){
+  const r=rng(seed); let s=`<rect width="${w}" height="${h}" fill="#FFF5F8"/>`;
+  const cols=['#C2548B','#E7A3C4','#C9A227','#8E3A6B','#F3C6DA'];
+  const n=Math.ceil(w*h/(7000*u*u));
+  for(let i=0;i<n;i++){const x=r()*w,y=r()*h,c=cols[Math.floor(r()*cols.length)],k=6*u+r()*9*u;
+    if(r()<0.6){for(let a=0;a<5;a++){const an=a*72*Math.PI/180;s+=`<circle cx="${(x+Math.cos(an)*k).toFixed(1)}" cy="${(y+Math.sin(an)*k).toFixed(1)}" r="${(k*0.8).toFixed(1)}" fill="${c}" opacity=".85"/>`;}
+      s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(k*0.55).toFixed(1)}" fill="#C9A227"/>`;}
+    else s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(k*0.35).toFixed(1)}" fill="${c}"/>`;}
+  return svgWrap(w,h,s);
+}
+function quietSVG(w,h,seed,u){
+  const r=rng(seed); let s=`<rect width="${w}" height="${h}" fill="#F6F0E6"/>`;
+  const cols=['#E8D9BC','#D9C7A3','#7D8F69','#EFE6D2','#C9B48A'];
+  const g=120*u;
+  for(let y=0;y<h+g;y+=g)for(let x=0;x<w+g;x+=g){const c=cols[Math.floor(r()*cols.length)];
+    s+=`<circle cx="${(x+(r()-0.5)*g*0.3).toFixed(1)}" cy="${(y+(r()-0.5)*g*0.3).toFixed(1)}" r="${(g*(0.12+r()*0.18)).toFixed(1)}" fill="${c}" opacity=".7"/>`;}
+  return svgWrap(w,h,s);
+}
+const WOMENS_CFG={pal:'יום האישה ופורים', svg:womensSVG, seed:91, font:'Suez One', icon:'🌸', mugSub:'יום האישה שמח 🌸', mugB:'את\nמיוחדת 🌸', pouchSub:'מתנה קטנה בשבילך 🌸', cardTitle:'יום האישה שמח', stickerTitle:'לך 🌸'};
+const QUIET_CFG={pal:'מיתוג שקט', svg:quietSVG, seed:93, font:'Frank Ruhl Libre', icon:'🤍', mugSub:'תודה על היום-יום 🤍', mugB:'פשוט\nתודה', pouchSub:'מתנה מכל הלב 🤍', cardTitle:'תודה', stickerTitle:'תודה 🤍'};
+async function committeeQuote(){
+  gStart(QUIET_CFG,2480,3508,'bg'); await patImg(QUIET_CFG,0,0,2480,260);
+  await T('הצעת מחיר – מתנות לעובדים',150,'Frank Ruhl Libre','title',420,{left:1240,width:2100,fontWeight:'bold'});
+  await T('לוועד העובדים של: ____________________',70,'Heebo','text',640,{left:1240,width:2100});
+  panel(1240,1500,2100,1250,50);
+  await T('מוצר: ____________________\nכמות: ______   מחיר ליחידה: ______\nמיתוג / לוגו: ____________\nסה״כ כולל מע״מ: ______',70,'Heebo','text',1500,{left:1240,width:1900,textAlign:'right',lineHeight:1.9});
+  await T('⏰ תאריך אספקה מבוקש: ____________\nמומלץ להזמין שבועיים מראש',68,'Heebo','accent',2420,{left:1240,width:2000,fontWeight:'bold',lineHeight:1.5});
+  await T('GiftByTami · מתנות מיוחדות לאירועים מדוברים\n054-5413900 · Giftbytami.com',56,'Heebo','text',3250,{left:1240,width:2100,opacity:0.7});
+  finishTpl();
+}
+async function committeeCatalog(){
+  gStart(QUIET_CFG,2480,3508,'bg'); await patImg(QUIET_CFG,0,0,2480,260);
+  await T('מיני־קטלוג מתנות לוועד',150,'Frank Ruhl Libre','title',420,{left:1240,width:2100,fontWeight:'bold'});
+  for(let k=0;k<4;k++){const col=k%2,row=Math.floor(k/2),cx=col?1800:680,cy=row?2420:1300;
+    panel(cx,cy,980,900,50);
+    await T('תמונת מוצר '+(k+1),64,'Heebo','text',cy-80,{left:cx,width:860,opacity:0.5});
+    await T('שם המוצר · ₪ מחיר',58,'Heebo','title',cy+260,{left:cx,width:860,fontWeight:'bold'});}
+  await T('הזמנה עד שבועיים לפני התאריך · 054-5413900 · Giftbytami.com',58,'Heebo','text',3250,{left:1240,width:2200,opacity:0.7});
+  finishTpl();
+}
 const TREND_CFGS = {
   moss:  {pal:'מוס ופטריות', svg:mossSVG, seed:51, font:'Suez One', icon:'🍄', mugSub:'קסם של יער 🌿', mugB:'לאט לאט,\nכמו טחב ירוק 🍄', pouchSub:'יער קטן משלי 🍄', cardTitle:'קסם של יער', stickerTitle:'תודה 🍄'},
   plaid: {pal:'משבצות צבעוניות', svg:plaidSVG, seed:61, font:'Secular One', icon:'🎀', mugSub:'צבעונית ושמחה 🎀', mugB:'החיים\nבמשבצות צבעוניות', pouchSub:'סטייל צבעוני 🎀', cardTitle:'בשבילך, בצבעים', stickerTitle:'תודה 🎀'},
@@ -2901,5 +2974,52 @@ async function pubQuote(){
     <div id="fpList"></div>
   </div>
 </div>
-</body>
+<div id="gate"><div class="gb">
+<h2>🎨 תמיגרפיקה</h2>
+<div id="gMain"><p>הכניסה לבודקות בטא בלבד.<br>הכניסי את קוד הניסיון שקיבלת מתמי</p>
+<input id="gIn" placeholder="TAMI-XXXX-XXXX" autocomplete="off" autocapitalize="characters">
+<div class="err" id="gErr"></div>
+<button onclick="gateEnter()">כניסה</button>
+<a class="gbtn gold" id="gWa" target="_blank">אין לי קוד – לבקשת קוד בוואטסאפ</a></div>
+<div id="gExp" style="display:none"><p style="font-size:18px">תקופת הניסיון הסתיימה 💛<br>תודה שניסית! אשמח לשמוע מה חשבת, ולהמשיך יחד.</p>
+<a class="gbtn" id="gWa2" target="_blank">מדברות בוואטסאפ</a><button class="gold" onclick="gateReset()">יש לי קוד חדש</button></div>
+<div id="gAdm" style="display:none"><h3>🔑 יצירת קוד ניסיון</h3>
+<button onclick="gateMake('W')">שבוע</button><button onclick="gateMake('T')">שבועיים</button><button onclick="gateMake('M')">חודש</button><button class="gold" onclick="gateMake('U')">ללא הגבלה</button>
+<div class="code" id="gCode" style="display:none"></div>
+<button onclick="gateCopy()">העתקת הקוד</button><button class="gold" onclick="gateEnterAdmin()">כניסה לעורך</button></div>
+</div></div>
+<button id="gateAdminBtn" onclick="gateShowAdmin()">🔑 קודי ניסיון</button><div id="gateLeft"></div><script>
+(function(){
+var SECRET='tami-gb-2027-x7', ADMIN='TAMI-ADMIN-2027', DAYS={W:7,T:14,M:30,U:0};
+var WA='https://wa.me/972545413900?text='+encodeURIComponent('היי תמי, אשמח לקוד ניסיון לתמיגרפיקה 💛');
+function $(i){return document.getElementById(i)}
+function sum(str){var h=2166136261;str=str+SECRET;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36).toUpperCase().padStart(4,'0').slice(-4)}
+function rnd(n){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='';for(var i=0;i<n;i++)r+=c[Math.floor(Math.random()*c.length)];return r}
+function make(t){var b=rnd(4);return 'TAMI-'+t+b+'-'+sum(t+b)}
+function parse(c){c=(c||'').trim().toUpperCase();var m=/^TAMI-([WTMU])([A-Z2-9]{4})-([0-9A-Z]{4})$/.exec(c);if(!m)return null;return sum(m[1]+m[2])===m[3]?m[1]:null}
+function ld(){try{return JSON.parse(localStorage.getItem('tg_gate')||'null')}catch(e){return null}}
+function sv(o){try{localStorage.setItem('tg_gate',JSON.stringify(o))}catch(e){}}
+function open_(left){$('gate').style.display='none';if(left!=null){$('gateLeft').style.display='block';$('gateLeft').textContent=left<0?'גישה ללא הגבלה':'נותרו '+left+' ימי ניסיון'}}
+function show(id){['gMain','gExp','gAdm'].forEach(function(x){$(x).style.display=x===id?'block':'none'})}
+function check(){var g=ld();$('gWa').href=WA;$('gWa2').href=WA;
+ if(g&&g.admin){$('gateAdminBtn').style.display='block';open_(-1);$('gateLeft').style.display='none';return}
+ if(g&&g.t){if(DAYS[g.t]===0){open_(-1);return}
+  var left=Math.ceil((g.start+DAYS[g.t]*864e5-Date.now())/864e5);
+  if(left>0){open_(left);return}
+  show('gExp');return}
+ show('gMain')}
+window.gateEnter=function(){var c=$('gIn').value.trim().toUpperCase();
+ if(c===ADMIN){sv({admin:1});check();return}
+ var t=parse(c);if(!t){$('gErr').textContent='הקוד לא תקין, נסי שוב';return}
+ var g=ld();if(g&&g.code===c){check();return}
+ sv({t:t,code:c,start:Date.now()});check()}
+window.gateReset=function(){try{localStorage.removeItem('tg_gate')}catch(e){}show('gMain')}
+window.gateShowAdmin=function(){$('gate').style.display='flex';show('gAdm')}
+window.gateEnterAdmin=function(){$('gate').style.display='none'}
+window.gateMake=function(t){var c=make(t);var e=$('gCode');e.style.display='block';e.textContent=c;window._gc=c}
+window.gateCopy=function(){if(window._gc&&navigator.clipboard)navigator.clipboard.writeText(window._gc)}
+$('gIn').addEventListener('keydown',function(e){if(e.key==='Enter')gateEnter()});
+check();
+})();
+</script></body>
 </html>
