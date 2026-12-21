@@ -31,6 +31,7 @@ var TABS={
  subl:{n:'🎨 סובלימציה',f:[['raw','עלות פריט גלם (₪)',12],['print','עלות דף והדפסה (₪)',2.5],['extra','תוספות (₪)',0]]},
  laser:{n:'🔦 לייזר',f:[['part','עלות חלק מהלוח (₪)',4],['min','זמן מכונה (דקות)',6],['rate','תעריף דקת מכונה (₪)',1.5],['extra','גימור / הרכבה (₪)',2]]},
  ink:{n:'🖨️ דיו A4',f:[['paper','עלות דף A4 / נייר מיוחד (₪)',1.5],['cart','מחיר סט דיו (₪)',280],['yield','כמה דפי A4 מלאים הסט מדפיס',600],['per','כמה מוצרים יוצאים מדף אחד',4],['extra','תוספות: לכה, למינציה, חיתוך (₪)',0.5]]},
+ print:{n:'🖨 הדפסת A4',f:[['ink','עלות דיו לדף מלא (₪)',1.5],['cov','כיסוי דיו ממוצע (%)',60],['p120','עלות דף 120 גרם (₪)',0.3],['p180','עלות דף 180 גרם (₪)',0.5],['p260','עלות דף 260 גרם (₪)',0.8],['pph','עלות דף מדבקה פוטו (₪)',2.5],['ptr','עלות דף מדבקה שקופה (₪)',3.5],['pwm','דקות עבודה לדף (הדפסה וחיתוך)',0.5]]},
  d3:{n:'🧊 תלת־ממד',f:[['g','משקל פילמנט (גרם)',45],['roll','עלות גליל 1 ק״ג (₪)',90],['hrs','זמן הדפסה (שעות)',2],['hrate','בלאי וחשמל לשעה (₪)',3]]}};
 var COM=[['waste','אחוז פחת (%)',5],['pack','עלות אריזה (₪)',3],['wmin','דקות עבודת יד ליחידה',10],['wrate','שכר לשעה (₪)',80],['qty','כמות יחידות בהזמנה',10],['rm','מכפיל רווח קמעונאי',2.2],['wm','מכפיל רווח סיטונאי',1.6],['vat','מע״מ (%) – 0 אם פטורה',18]];
 var cur='beton',V={};try{V=JSON.parse(localStorage.getItem('calc_v')||'{}')}catch(e){}
@@ -51,6 +52,12 @@ function calc(){var m=0,p=cur+'_';
  if(cur==='laser'){m=n(p+'part',0)+n(p+'min',0)*n(p+'rate',0)+n(p+'extra',0);OUT.detail=''}
  if(cur==='ink'){var per=n(p+'per',1)||1,y=n(p+'yield',1)||1;m=(n(p+'paper',0)+n(p+'cart',0)/y)/per+n(p+'extra',0);OUT.detail='עלות דף מודפס: ₪'+(n(p+'paper',0)+n(p+'cart',0)/y).toFixed(2)+', '+per+' מוצרים בדף'}
  if(cur==='d3'){m=n(p+'g',0)/1000*n(p+'roll',0)+n(p+'hrs',0)*n(p+'hrate',0);OUT.detail=''}
+ if(cur==='print'){var ink=n(p+'ink',0)*n(p+'cov',0)/100,T=[['120 גרם','p120'],['180 גרם','p180'],['260 גרם','p260'],['מדבקה פוטו','pph'],['מדבקה שקופה','ptr']],ln=[],wk=n(p+'pwm',0)/60*n('wrate',0),pk=n('pack',0),vt=n('vat',0)/100,first=0;
+  T.forEach(function(t,i){var c=(ink+n(p+t[1],0))*(1+n('waste',0)/100)+wk+pk;if(i===0)first=c;ln.push([t[0]+' – עלות',c],[t[0]+' – מחיר מומלץ (לפני מע״מ)',c*n('rm',1)],[t[0]+' – כולל מע״מ',c*n('rm',1)*(1+vt)])});
+  OUT={unit:first,total:first*n('qty',1),m:ink,waste:0,work:wk,pack:pk,retail:first*n('rm',1),whole:first*n('wm',1),rv:0,wv:0,q:n('qty',1),profit:0,wprofit:0,detail:'',vat:vt,ln:ln};
+  var ff=function(x){return '₪'+x.toFixed(1)};$('rUnit').textContent=ff(first)+' (120 גרם)';
+  $('rLines').innerHTML=ln.map(function(a){return '<div class="line"><span>'+a[0]+'</span><b>'+ff(a[1])+'</b></div>'}).join('');
+  try{localStorage.setItem('calc_v',JSON.stringify(V))}catch(e){}return}
  var waste=m*n('waste',0)/100,work=n('wmin',0)/60*n('wrate',0),pack=n('pack',0),unit=m+waste+work+pack,q=n('qty',1),vat=n('vat',0)/100;
  var retail=unit*n('rm',1),whole=unit*n('wm',1),rv=retail*(1+vat),wv=whole*(1+vat);
  OUT={unit:unit,total:unit*q,m:m,waste:waste,work:work,pack:pack,retail:retail,whole:whole,rv:rv,wv:wv,q:q,profit:(retail-unit)*q,wprofit:(whole-unit)*q,detail:OUT.detail,vat:vat};
@@ -60,7 +67,7 @@ function calc(){var m=0,p=cur+'_';
  ['מחיר קמעונאי מומלץ (לפני מע״מ)',f(retail)],['מחיר קמעונאי כולל מע״מ',f(rv)],['מחיר סיטונאי (לפני מע״מ)',f(whole)],['מחיר סיטונאי כולל מע״מ',f(wv)],
  ['רווח צפוי בקמעונאי להזמנה',f(OUT.profit)],['רווח צפוי בסיטונאי להזמנה',f(OUT.wprofit)]].map(function(a){return '<div class="line"><span>'+a[0]+'</span><b>'+a[1]+'</b></div>'}).join('');
  try{localStorage.setItem('calc_v',JSON.stringify(V))}catch(e){}}
-function summary(){var o=OUT,f=function(x){return '₪'+x.toFixed(1)};
+function summary(){var o=OUT,f=function(x){return '₪'+x.toFixed(1)};if(o.ln)return 'מחירי הדפסת דיו A4\n'+o.ln.map(function(a){return a[0]+': '+f(a[1])}).join('\n')+'\n— נוצר במחשבון של תמי בנימין, Giftbytami.com';
  return 'תמחור – '+TABS[cur].n+'\n'+(o.detail?o.detail+'\n':'')+'חומרים: '+f(o.m)+'\nפחת: '+f(o.waste)+'\nעבודה: '+f(o.work)+'\nאריזה: '+f(o.pack)+'\nעלות ליחידה: '+f(o.unit)+'\nכמות: '+o.q+' · עלות כוללת: '+f(o.total)+'\nמחיר קמעונאי: '+f(o.retail)+' (עם מע״מ '+f(o.rv)+')\nמחיר סיטונאי: '+f(o.whole)+' (עם מע״מ '+f(o.wv)+')\nרווח צפוי להזמנה: '+f(o.profit)+'\n— נוצר במחשבון של תמי בנימין, Giftbytami.com'}
 function copyS(){var t=summary();if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){alert('הסיכום הועתק ✓')},function(){prompt('העתיקי:',t)});else prompt('העתיקי:',t)}
 function resetAll(){V={};try{localStorage.removeItem('calc_v')}catch(e){}build()}
