@@ -30,6 +30,7 @@ var TABS={
  beton:{n:'🪨 בטון',f:[['mold','נפח תבנית (מ״ל)',300],['ratio','יחס אבקה:מים (אבקה לכל 1 מים)',3],['kg','עלות ק״ג אבקה (₪)',9],['extra','פיגמנט / לכה (₪)',2]]},
  subl:{n:'🎨 סובלימציה',f:[['raw','עלות פריט גלם (₪)',12],['print','עלות דף והדפסה (₪)',2.5],['extra','תוספות (₪)',0]]},
  laser:{n:'🔦 לייזר',f:[['part','עלות חלק מהלוח (₪)',4],['min','זמן מכונה (דקות)',6],['rate','תעריף דקת מכונה (₪)',1.5],['extra','גימור / הרכבה (₪)',2]]},
+ ink:{n:'🖨️ דיו A4',f:[['paper','עלות דף A4 / נייר מיוחד (₪)',1.5],['cart','מחיר סט דיו (₪)',280],['yield','כמה דפי A4 מלאים הסט מדפיס',600],['per','כמה מוצרים יוצאים מדף אחד',4],['extra','תוספות: לכה, למינציה, חיתוך (₪)',0.5]]},
  d3:{n:'🧊 תלת־ממד',f:[['g','משקל פילמנט (גרם)',45],['roll','עלות גליל 1 ק״ג (₪)',90],['hrs','זמן הדפסה (שעות)',2],['hrate','בלאי וחשמל לשעה (₪)',3]]}};
 var COM=[['waste','אחוז פחת (%)',5],['pack','עלות אריזה (₪)',3],['wmin','דקות עבודת יד ליחידה',10],['wrate','שכר לשעה (₪)',80],['qty','כמות יחידות בהזמנה',10],['rm','מכפיל רווח קמעונאי',2.2],['wm','מכפיל רווח סיטונאי',1.6],['vat','מע״מ (%) – 0 אם פטורה',18]];
 var cur='beton',V={};try{V=JSON.parse(localStorage.getItem('calc_v')||'{}')}catch(e){}
@@ -48,6 +49,7 @@ function calc(){var m=0,p=cur+'_';
   var water=mold/(1+r),pw=mold-water;m=pw/1000*n(p+'kg',0)+n(p+'extra',0);OUT.detail='אבקה '+Math.round(pw)+' גרם, מים '+Math.round(water)+' מ״ל'}
  if(cur==='subl'){m=n(p+'raw',0)+n(p+'print',0)+n(p+'extra',0);OUT.detail=''}
  if(cur==='laser'){m=n(p+'part',0)+n(p+'min',0)*n(p+'rate',0)+n(p+'extra',0);OUT.detail=''}
+ if(cur==='ink'){var per=n(p+'per',1)||1,y=n(p+'yield',1)||1;m=(n(p+'paper',0)+n(p+'cart',0)/y)/per+n(p+'extra',0);OUT.detail='עלות דף מודפס: ₪'+(n(p+'paper',0)+n(p+'cart',0)/y).toFixed(2)+', '+per+' מוצרים בדף'}
  if(cur==='d3'){m=n(p+'g',0)/1000*n(p+'roll',0)+n(p+'hrs',0)*n(p+'hrate',0);OUT.detail=''}
  var waste=m*n('waste',0)/100,work=n('wmin',0)/60*n('wrate',0),pack=n('pack',0),unit=m+waste+work+pack,q=n('qty',1),vat=n('vat',0)/100;
  var retail=unit*n('rm',1),whole=unit*n('wm',1),rv=retail*(1+vat),wv=whole*(1+vat);
