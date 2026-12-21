@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>מחשבון תמחור – עושים קסמים בעיצובים</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F4FAFD;font-family:Heebo,Arial,sans-serif;color:#222;padding:12px}
+.w{max-width:640px;margin:0 auto}h1{font-size:22px;margin:6px 0;text-align:center}.sub{text-align:center;color:#666;font-size:14px;margin-bottom:10px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.tabs button{flex:1;min-width:70px;padding:10px 4px;border:2px solid #5BB7E8;background:#fff;border-radius:12px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+.tabs button.on{background:#5BB7E8;color:#fff}.card{background:#fff;border:1px solid #d8e8f2;border-radius:16px;padding:14px;margin-bottom:10px}
+.card h3{margin:0 0 8px;font-size:16px;color:#8a6d00}.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0}.row label{font-size:15px;flex:1}
+.row input{width:110px;padding:9px;font-size:16px;border:1.5px solid #bcd9ea;border-radius:10px;text-align:center;font-family:inherit}
+.res{background:#FBF4DA;border:2px solid #C9A227}.big{font-size:30px;font-weight:900;color:#1a1a1a;text-align:center}.lbl{text-align:center;color:#555;font-size:14px}
+.line{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed #e0d39a;font-size:15px}.line:last-child{border:0}
+.btn{display:block;width:100%;padding:13px;margin-top:8px;font-size:17px;font-weight:700;border:0;border-radius:12px;color:#fff;background:#5BB7E8;cursor:pointer;text-decoration:none;text-align:center;font-family:inherit}
+.btn.g{background:#C9A227}.btn.l{background:#fff;color:#555;border:1px solid #bbb}.note{font-size:12.5px;color:#777;text-align:center;margin:8px 0}
+.chk{display:flex;align-items:center;gap:8px;font-size:15px;margin:6px 0}.chk input{width:20px;height:20px}
+</style></head><body><div class="w">
+<h1>🧮 מחשבון תמחור</h1><div class="sub">עושים קסמים בעיצובים · כמה באמת עולה ומה המחיר הנכון</div>
+<div class="tabs" id="tabs"></div>
+<div class="card"><h3 id="ptitle"></h3><div id="prod"></div></div>
+<div class="card"><h3>עבודה ואריזה</h3><div id="common"></div></div>
+<div class="card res"><div class="lbl">עלות ייצור ליחידה</div><div class="big" id="rUnit">0</div>
+<div id="rLines"></div></div>
+<button class="btn g" onclick="copyS()">📋 העתקת סיכום לוואטסאפ</button>
+<a class="btn" id="wa" target="_blank">💬 רוצה ללמוד לתמחר ולמכור? דברי איתי</a>
+<button class="btn l" onclick="resetAll()">איפוס ערכים</button>
+<div class="note">ערכי ברירת המחדל להדגמה בלבד – התאימי אותם לספקים ולמחירון שלך. החישוב כלי עזר ואינו ייעוץ מס.</div>
+<div style="height:30px"></div></div>
+<script>
+var TABS={
+ beton:{n:'🪨 בטון',f:[['mold','נפח תבנית (מ״ל)',300],['ratio','יחס אבקה:מים (אבקה לכל 1 מים)',3],['kg','עלות ק״ג אבקה (₪)',9],['extra','פיגמנט / לכה (₪)',2]]},
+ subl:{n:'🎨 סובלימציה',f:[['raw','עלות פריט גלם (₪)',12],['print','עלות דף והדפסה (₪)',2.5],['extra','תוספות (₪)',0]]},
+ laser:{n:'🔦 לייזר',f:[['part','עלות חלק מהלוח (₪)',4],['min','זמן מכונה (דקות)',6],['rate','תעריף דקת מכונה (₪)',1.5],['extra','גימור / הרכבה (₪)',2]]},
+ d3:{n:'🧊 תלת־ממד',f:[['g','משקל פילמנט (גרם)',45],['roll','עלות גליל 1 ק״ג (₪)',90],['hrs','זמן הדפסה (שעות)',2],['hrate','בלאי וחשמל לשעה (₪)',3]]}};
+var COM=[['waste','אחוז פחת (%)',5],['pack','עלות אריזה (₪)',3],['wmin','דקות עבודת יד ליחידה',10],['wrate','שכר לשעה (₪)',80],['qty','כמות יחידות בהזמנה',10],['rm','מכפיל רווח קמעונאי',2.2],['wm','מכפיל רווח סיטונאי',1.6],['vat','מע״מ (%) – 0 אם פטורה',18]];
+var cur='beton',V={};try{V=JSON.parse(localStorage.getItem('calc_v')||'{}')}catch(e){}
+function g(k,d){return V[k]!==undefined&&V[k]!==''?+V[k]:d}
+function $(i){return document.getElementById(i)}
+function build(){var t='';for(var k in TABS)t+='<button class="'+(k===cur?'on':'')+'" onclick="cur=\''+k+'\';build()">'+TABS[k].n+'</button>';$('tabs').innerHTML=t;
+ $('ptitle').textContent=TABS[cur].n;
+ $('prod').innerHTML=TABS[cur].f.map(function(f){return row(cur+'_'+f[0],f[1],f[2])}).join('');
+ $('common').innerHTML=COM.map(function(f){return row(f[0],f[1],f[2])}).join('');
+ $('wa').href='https://wa.me/972545413900?text='+encodeURIComponent('היי תמי, ניסיתי את מחשבון התמחור ואשמח לשמוע על המועדון והסדנאות 💛');calc()}
+function row(id,l,d){return '<div class="row"><label>'+l+'</label><input type="number" inputmode="decimal" step="any" id="'+id+'" value="'+g(id,d)+'" oninput="V[this.id]=this.value;calc()"></div>'}
+function n(id,d){var e=$(id);var x=e?parseFloat(e.value):NaN;return isNaN(x)?d:x}
+var OUT={};
+function calc(){var m=0,p=cur+'_';
+ if(cur==='beton'){var mold=n(p+'mold',0),r=n(p+'ratio',1)||1,powder=mold*r/(1+0)/1;powder=mold/(1)*r/1;
+  var water=mold/(1+r),pw=mold-water;m=pw/1000*n(p+'kg',0)+n(p+'extra',0);OUT.detail='אבקה '+Math.round(pw)+' גרם, מים '+Math.round(water)+' מ״ל'}
+ if(cur==='subl'){m=n(p+'raw',0)+n(p+'print',0)+n(p+'extra',0);OUT.detail=''}
+ if(cur==='laser'){m=n(p+'part',0)+n(p+'min',0)*n(p+'rate',0)+n(p+'extra',0);OUT.detail=''}
+ if(cur==='d3'){m=n(p+'g',0)/1000*n(p+'roll',0)+n(p+'hrs',0)*n(p+'hrate',0);OUT.detail=''}
+ var waste=m*n('waste',0)/100,work=n('wmin',0)/60*n('wrate',0),pack=n('pack',0),unit=m+waste+work+pack,q=n('qty',1),vat=n('vat',0)/100;
+ var retail=unit*n('rm',1),whole=unit*n('wm',1),rv=retail*(1+vat),wv=whole*(1+vat);
+ OUT={unit:unit,total:unit*q,m:m,waste:waste,work:work,pack:pack,retail:retail,whole:whole,rv:rv,wv:wv,q:q,profit:(retail-unit)*q,wprofit:(whole-unit)*q,detail:OUT.detail,vat:vat};
+ var f=function(x){return '₪'+x.toFixed(1)};
+ $('rUnit').textContent=f(unit);
+ $('rLines').innerHTML=[['חומרים',f(m)],['פחת',f(waste)],['עבודת יד',f(work)],['אריזה',f(pack)],['עלות כוללת ל־'+q+' יח׳',f(unit*q)],
+ ['מחיר קמעונאי מומלץ (לפני מע״מ)',f(retail)],['מחיר קמעונאי כולל מע״מ',f(rv)],['מחיר סיטונאי (לפני מע״מ)',f(whole)],['מחיר סיטונאי כולל מע״מ',f(wv)],
+ ['רווח צפוי בקמעונאי להזמנה',f(OUT.profit)],['רווח צפוי בסיטונאי להזמנה',f(OUT.wprofit)]].map(function(a){return '<div class="line"><span>'+a[0]+'</span><b>'+a[1]+'</b></div>'}).join('');
+ try{localStorage.setItem('calc_v',JSON.stringify(V))}catch(e){}}
+function summary(){var o=OUT,f=function(x){return '₪'+x.toFixed(1)};
+ return 'תמחור – '+TABS[cur].n+'\n'+(o.detail?o.detail+'\n':'')+'חומרים: '+f(o.m)+'\nפחת: '+f(o.waste)+'\nעבודה: '+f(o.work)+'\nאריזה: '+f(o.pack)+'\nעלות ליחידה: '+f(o.unit)+'\nכמות: '+o.q+' · עלות כוללת: '+f(o.total)+'\nמחיר קמעונאי: '+f(o.retail)+' (עם מע״מ '+f(o.rv)+')\nמחיר סיטונאי: '+f(o.whole)+' (עם מע״מ '+f(o.wv)+')\nרווח צפוי להזמנה: '+f(o.profit)+'\n— נוצר במחשבון של תמי בנימין, Giftbytami.com'}
+function copyS(){var t=summary();if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){alert('הסיכום הועתק ✓')},function(){prompt('העתיקי:',t)});else prompt('העתיקי:',t)}
+function resetAll(){V={};try{localStorage.removeItem('calc_v')}catch(e){}build()}
+build();
+</script></body></html>
