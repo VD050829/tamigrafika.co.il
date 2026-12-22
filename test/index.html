@@ -158,18 +158,7 @@
     .rsPanel{overflow:visible;flex:none}
   }
 </style>
-<style>
-#gate{position:fixed;inset:0;z-index:99999;background:linear-gradient(160deg,#EAF6FD,#fff 60%,#FBF4DA);display:flex;align-items:center;justify-content:center;padding:16px;font-family:'Heebo',sans-serif;direction:rtl}
-#gate .gb{background:#fff;border:2px solid #C9A227;border-radius:20px;max-width:420px;width:100%;padding:26px 22px;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.12)}
-#gate h2{margin:0 0 6px;color:#1b1b1b;font-size:24px}#gate p{color:#555;margin:6px 0 14px;line-height:1.5;font-size:15px}
-#gate input{width:100%;box-sizing:border-box;padding:13px;font-size:18px;border:2px solid #5BB7E8;border-radius:12px;text-align:center;direction:ltr;letter-spacing:1px}
-#gate button,#gate a.gbtn{display:block;width:100%;box-sizing:border-box;margin-top:10px;padding:13px;font-size:17px;font-weight:700;border:0;border-radius:12px;background:#5BB7E8;color:#fff;cursor:pointer;text-decoration:none;font-family:inherit}
-#gate .gold{background:#C9A227}#gate .err{color:#c0392b;min-height:20px;font-size:14px;margin-top:6px}
-#gate .code{font-size:22px;font-weight:800;direction:ltr;background:#FBF4DA;border-radius:10px;padding:10px;margin-top:10px;user-select:all}
-#gateAdminBtn{position:fixed;bottom:12px;left:12px;z-index:9999;background:#C9A227;color:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:700;display:none;font-family:inherit}
-@media(max-width:900px){#gateAdminBtn{bottom:84px!important}#gateLeft{bottom:84px!important}}
-#gateLeft{position:fixed;bottom:12px;right:12px;z-index:9999;background:#fff;border:1px solid #5BB7E8;border-radius:20px;padding:6px 12px;font-size:13px;display:none}
-</style></head>
+</head>
 <body>
 <header>
   <h1>✨ עושים קסמים <span>בעיצובים</span></h1>
@@ -3017,52 +3006,5 @@ async function pubQuote(){
     <div id="fpList"></div>
   </div>
 </div>
-<div id="gate"><div class="gb">
-<h2>🎨 תמיגרפיקה</h2>
-<div id="gMain"><p>הכניסה לבודקות בטא בלבד.<br>הכניסי את קוד הניסיון שקיבלת מתמי</p>
-<input id="gIn" placeholder="TAMI-XXXX-XXXX" autocomplete="off" autocapitalize="characters">
-<div class="err" id="gErr"></div>
-<button onclick="gateEnter()">כניסה</button>
-<a class="gbtn gold" id="gWa" target="_blank">אין לי קוד – לבקשת קוד בוואטסאפ</a></div>
-<div id="gExp" style="display:none"><p style="font-size:18px">תקופת הניסיון הסתיימה 💛<br>תודה שניסית! אשמח לשמוע מה חשבת, ולהמשיך יחד.</p>
-<a class="gbtn" id="gWa2" target="_blank">מדברות בוואטסאפ</a><button class="gold" onclick="gateReset()">יש לי קוד חדש</button></div>
-<div id="gAdm" style="display:none"><h3>🔑 יצירת קוד ניסיון</h3>
-<button onclick="gateMake('W')">שבוע</button><button onclick="gateMake('T')">שבועיים</button><button onclick="gateMake('M')">חודש</button><button class="gold" onclick="gateMake('U')">ללא הגבלה</button>
-<div class="code" id="gCode" style="display:none"></div>
-<button onclick="gateCopy()">העתקת הקוד</button><button class="gold" onclick="gateEnterAdmin()">כניסה לעורך</button></div>
-</div></div>
-<button id="gateAdminBtn" onclick="gateShowAdmin()">🔑 קודי ניסיון</button><div id="gateLeft"></div><script>
-(function(){
-var SECRET='tami-gb-2027-x7', ADMIN='TAMI-ADMIN-2027', DAYS={W:7,T:14,M:30,U:0};
-var WA='https://wa.me/972545413900?text='+encodeURIComponent('היי תמי, אשמח לקוד ניסיון לתמיגרפיקה 💛');
-function $(i){return document.getElementById(i)}
-function sum(str){var h=2166136261;str=str+SECRET;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(36).toUpperCase().padStart(4,'0').slice(-4)}
-function rnd(n){var c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r='';for(var i=0;i<n;i++)r+=c[Math.floor(Math.random()*c.length)];return r}
-function make(t){var b=rnd(4);return 'TAMI-'+t+b+'-'+sum(t+b)}
-function parse(c){c=(c||'').trim().toUpperCase();var m=/^TAMI-([WTMU])([A-Z2-9]{4})-([0-9A-Z]{4})$/.exec(c);if(!m)return null;return sum(m[1]+m[2])===m[3]?m[1]:null}
-function ld(){try{return JSON.parse(localStorage.getItem('tg_gate')||'null')}catch(e){return null}}
-function sv(o){try{localStorage.setItem('tg_gate',JSON.stringify(o))}catch(e){}}
-function open_(left){$('gate').style.display='none';if(left!=null){$('gateLeft').style.display='block';$('gateLeft').textContent=left<0?'גישה ללא הגבלה':'נותרו '+left+' ימי ניסיון'}}
-function show(id){['gMain','gExp','gAdm'].forEach(function(x){$(x).style.display=x===id?'block':'none'})}
-function check(){var g=ld();$('gWa').href=WA;$('gWa2').href=WA;
- if(g&&g.admin){$('gateAdminBtn').style.display='block';open_(-1);$('gateLeft').style.display='none';return}
- if(g&&g.t){if(DAYS[g.t]===0){open_(-1);return}
-  var left=Math.ceil((g.start+DAYS[g.t]*864e5-Date.now())/864e5);
-  if(left>0){open_(left);return}
-  show('gExp');return}
- show('gMain')}
-window.gateEnter=function(){var c=$('gIn').value.trim().toUpperCase();
- if(c===ADMIN){sv({admin:1});check();return}
- var t=parse(c);if(!t){$('gErr').textContent='הקוד לא תקין, נסי שוב';return}
- var g=ld();if(g&&g.code===c){check();return}
- sv({t:t,code:c,start:Date.now()});check()}
-window.gateReset=function(){try{localStorage.removeItem('tg_gate')}catch(e){}show('gMain')}
-window.gateShowAdmin=function(){$('gate').style.display='flex';show('gAdm')}
-window.gateEnterAdmin=function(){$('gate').style.display='none'}
-window.gateMake=function(t){var c=make(t);var e=$('gCode');e.style.display='block';e.textContent=c;window._gc=c}
-window.gateCopy=function(){if(window._gc&&navigator.clipboard)navigator.clipboard.writeText(window._gc)}
-$('gIn').addEventListener('keydown',function(e){if(e.key==='Enter')gateEnter()});
-check();
-})();
-</script></body>
+</body>
 </html>
