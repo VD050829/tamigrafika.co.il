@@ -309,6 +309,12 @@
     </div>
     <div id="panelCol" style="display:none">
       <details class="coll" open>
+        <summary>📲 כרטיס QR / NFC <span class="cnt">2 תבניות</span></summary>
+        <p class="hint">כרטיס שמחבר את המתנה לסרטון, ברכה או מיני־אתר. בגב מדביקים את ה־QR שלך.</p>
+        <button onclick="nfcFront()">📲 כרטיס – חזית (NFC)</button>
+        <button onclick="nfcBack()">🔳 כרטיס – גב עם מקום ל־QR</button>
+      </details>
+      <details class="coll" open>
         <summary>🍎 יום המורה / יום המחנך <span class="cnt">18 תבניות</span></summary>
         <div class="sub">💊 סגנון "רקחתי לך"</div>
         <button onclick="tTeachJar()">💊 תווית כדורי סבלנות</button>
@@ -2499,6 +2505,32 @@ async function pmLabel(){
 }
 
 
+
+// ================= כרטיס QR / NFC =================
+function nfcWaves(x,y,sz){
+  [1,2,3].forEach(function(i){var r=sz*i/3;
+    R(new fabric.Path('M '+(x+r*0.7)+' '+(y-r*0.7)+' A '+r+' '+r+' 0 0 1 '+(x+r*0.7)+' '+(y+r*0.7),{fill:'',stroke:'#C9A227',strokeWidth:Math.max(6,sz*0.07),strokeLineCap:'round',role:'frame',opacity:1-0.2*i}));});
+}
+async function nfcFront(){
+  startP(0,1004,650,'bg');
+  R(new fabric.Rect({left:20,top:20,width:964,height:610,fill:'',stroke:'#C9A227',strokeWidth:6,role:'frame',rx:36,ry:36}));
+  nfcWaves(790,325,150);
+  await T('קרבי את הטלפון',78,'Secular One','title',150,{left:420,width:760,textAlign:'right'});
+  await T('וגלי את ההפתעה 💛',58,'Heebo','accent',270,{left:420,width:760,textAlign:'right',fontWeight:'bold'});
+  await T('סרטון אישי · ברכה · מיני־אתר',40,'Heebo','text',380,{left:420,width:760,textAlign:'right'});
+  await T('GiftByTami · 054-5413900',34,'Heebo','text',545,{left:502,width:900,opacity:0.65});
+  finishTpl();
+}
+async function nfcBack(){
+  startP(0,1004,650,'bg');
+  R(new fabric.Rect({left:20,top:20,width:964,height:610,fill:'',stroke:'#C9A227',strokeWidth:6,role:'frame',rx:36,ry:36}));
+  R(new fabric.Rect({left:252,top:325,width:420,height:420,originX:'center',originY:'center',stroke:'#C9A227',strokeWidth:5,strokeDashArray:[18,12],rx:18,ry:18,role:'light'}));
+  await T('QR כאן',64,'Heebo','text',285,{left:252,width:380,opacity:0.35,fontWeight:'bold'});
+  await T('סרקי אותי',80,'Secular One','title',130,{left:700,width:520,textAlign:'center'});
+  await T('או קרבי את הטלפון\nלכרטיס הקודם',44,'Heebo','text',270,{left:700,width:520,textAlign:'center',lineHeight:1.4});
+  await T('Giftbytami.com',40,'Heebo','accent',470,{left:700,width:520,fontWeight:'bold'});
+  finishTpl();
+}
 // ================= קולקציות 2027 =================
 const rng = seed => ()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
 const svgWrap = (w,h,body) => 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${body}</svg>`);
