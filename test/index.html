@@ -167,6 +167,7 @@
 #gate .gold{background:#C9A227}#gate .err{color:#c0392b;min-height:20px;font-size:14px;margin-top:6px}
 #gate .code{font-size:22px;font-weight:800;direction:ltr;background:#FBF4DA;border-radius:10px;padding:10px;margin-top:10px;user-select:all}
 #gateAdminBtn{position:fixed;bottom:12px;left:12px;z-index:9999;background:#C9A227;color:#fff;border:0;border-radius:20px;padding:8px 14px;font-weight:700;display:none;font-family:inherit}
+@media(max-width:900px){#gateAdminBtn{bottom:84px!important}#gateLeft{bottom:84px!important}}
 #gateLeft{position:fixed;bottom:12px;right:12px;z-index:9999;background:#fff;border:1px solid #5BB7E8;border-radius:20px;padding:6px 12px;font-size:13px;display:none}
 </style></head>
 <body>
@@ -220,6 +221,7 @@
       <button id="tab3d" class="tab" onclick="showTab('3d')">🧊 תלת ממד</button>
       <button id="tabLaser" class="tab" onclick="showTab('laser')">🔦 לייזר</button>
       <button id="tabEmb" class="tab" onclick="showTab('emb')">🧵 רקמה</button>
+      <button id="tabPaper" class="tab" onclick="showTab('paper')">🖨 דפי A4</button>
     </div>
     <div id="panelPub" style="display:none">
       <h3 style="margin-top:0">📣 תבניות לפרסום</h3>
@@ -556,6 +558,15 @@
         <button onclick="gPattern(TREND_CFGS.mati)">🖼 דף דוגמה</button>
       </details>
       <p class="hint">קולקציות נוספות (חגים, אירועים) יתווספו כאן.</p>
+    </div>
+    <div id="panelPaper" style="display:none">
+      <h3 style="margin-top:0">🖨 דפי A4 – הדפסת דיו</h3>
+      <p class="hint">סוגי הדפים להדפסה, עם התבניות והמחירים של כל סוג</p>
+      <details class="coll"><summary>📄 דף 120 גרם <span class="cnt">בקרוב</span></summary><p class="hint">דפי A4 להדפסת דיו על נייר 120 גרם. התבניות והמחירים יתווספו כאן.</p></details>
+      <details class="coll"><summary>📄 דף 180 גרם <span class="cnt">בקרוב</span></summary><p class="hint">דפי A4 להדפסת דיו על נייר 180 גרם. התבניות והמחירים יתווספו כאן.</p></details>
+      <details class="coll"><summary>📄 דף 260 גרם <span class="cnt">בקרוב</span></summary><p class="hint">דפי A4 להדפסת דיו על נייר 260 גרם. התבניות והמחירים יתווספו כאן.</p></details>
+      <details class="coll"><summary>🏷 דף מדבקה פוטו <span class="cnt">בקרוב</span></summary><p class="hint">דפי A4 מדבקה פוטו. התבניות והמחירים יתווספו כאן.</p></details>
+      <details class="coll"><summary>🔍 דף מדבקה שקופה <span class="cnt">בקרוב</span></summary><p class="hint">דפי A4 מדבקה שקופה. התבניות והמחירים יתווספו כאן.</p></details>
     </div>
     <div id="panelGen">
     <h3>תבנית מהירה</h3>
@@ -1835,7 +1846,7 @@ async function sCard(){
 }
 
 function showTab(t){
-  [['gen','Gen'],['col','Col'],['pub','Pub'],['3d','3d'],['laser','Laser'],['emb','Emb']].forEach(([k,n])=>{
+  [['gen','Gen'],['col','Col'],['pub','Pub'],['3d','3d'],['laser','Laser'],['emb','Emb'],['paper','Paper']].forEach(([k,n])=>{
     document.getElementById('panel'+n).style.display = t===k?'block':'none';
     document.getElementById('tab'+n).classList.toggle('on', t===k);
   });
