@@ -149,7 +149,7 @@ const TYPES = {text:"שורת טקסט",tel:"טלפון",choice:"בחירה אח
 let cfg = JSON.parse(JSON.stringify(DEFAULT_CFG));
 let answers = {};
 let db = null, editMode = false;
-if (location.hash === '#edit') {}
+if ((location.hash === '#edit' || window.FORCE_EDIT)) {}
 const $ = id => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k,v] of Object.entries(props)) { if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v); } kids.forEach(c => e.append(c)); return e; };
 const uid = () => 'r' + Math.random().toString(36).slice(2, 8);
@@ -311,7 +311,7 @@ function renderEditor(){
   host.append(box);
 }
 function setEdit(on){
-  editMode = on; $('editbar').hidden = !on; $('edit-toggle').hidden = on || location.hash !== '#edit'; renderEditor();
+  editMode = on; $('editbar').hidden = !on; $('edit-toggle').hidden = on || !(location.hash === '#edit' || window.FORCE_EDIT); renderEditor();
   if (on) window.scrollTo({top: $('editor-host').offsetTop - 10, behavior:'smooth'});
 }
 $('edit-toggle').addEventListener('click', () => setEdit(true));
@@ -331,10 +331,10 @@ function start(d){
 start({});
 (async () => {
   let c = null;
-  try { const r = await fetch('config.json', {cache:'no-store'}); if (r.ok) c = await r.json(); } catch(e){}
-  try { const l = localStorage.getItem('agentsCfg'); if (l && location.hash === '#edit') c = JSON.parse(l); } catch(e){}
+  try { const r = await fetch((window.FORCE_EDIT?'../':'')+'config.json', {cache:'no-store'}); if (r.ok) c = await r.json(); } catch(e){}
+  try { const l = localStorage.getItem('agentsCfg'); if (l && (location.hash === '#edit' || window.FORCE_EDIT)) c = JSON.parse(l); } catch(e){}
   if (c && Array.isArray(c.rows)) { cfg = Object.assign({}, DEFAULT_CFG, c); renderTexts(); renderRows(); }
-  if (location.hash === '#edit') { $('edit-toggle').hidden = false; }
+  if ((location.hash === '#edit' || window.FORCE_EDIT)) { $('edit-toggle').hidden = false; }
 })();
 </script>
 </body>
