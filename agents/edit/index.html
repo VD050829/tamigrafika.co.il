@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סדנת יצירת סוכנים (עריכה)</title>
+<meta name="claude:search" content="דף נחיתה בעברית להרשמה לסדנה ליצירת סוכני בינה מלאכותית, עם שאלון קצר: שם, טלפון, כלי מנוי, פרונטלי או זום, קבוצה של 10 והערות. השורות והמלל ניתנים לעריכה בלחיצה על עריכה, ואפשר להוסיף שורות. צבעי תכלת וזהב. הפרטים נשלחים בוואטסאפ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* פריסה: טור יחיד ממורכז, כותרת בתכלת עם פס זהב, כרטיס שאלון לבן */
+  --blue:#5BB7E8; --blue-d:#2A86B8; --gold:#C9A227; --ink:#15181c; --bg:#f4f9fc; --card:#ffffff; --line:#d6e6f0; --muted:#55636d;
+  --font:'Heebo',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eef3f6;--bg:#12181d;--card:#1b242b;--line:#2c3a44;--muted:#a3b2bc;--blue-d:#7cc6ee}}
+:root[data-theme="dark"]{--ink:#eef3f6;--bg:#12181d;--card:#1b242b;--line:#2c3a44;--muted:#a3b2bc;--blue-d:#7cc6ee;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
+h1,h2{text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--ink);color:#fff;padding:44px 16px 52px;border-bottom:5px solid var(--gold)}
+:root[data-theme="dark"] .hero{background:#0b1013}
+.wrap{max-width:640px;margin:0 auto}
+.brand{display:inline-block;font-size:14px;letter-spacing:.02em;color:var(--blue);font-weight:700;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,7vw,44px);font-weight:800;line-height:1.15}
+.hero h1 span{color:var(--blue)}
+.sub{margin:14px 0 0;font-size:19px;color:#d9e6ee}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="brand" id="brand">עושים קסמים בעיצובים · תמי בנימין</div>
+  <h1 id="t-title"></h1>
+  <p class="sub" id="t-sub"></p>
+</div></header>
+
+<style>
+.intro{padding:28px 16px 4px}
+.intro p{margin:0 0 14px;max-width:62ch}
+.details{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.details li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.details li::before{content:"";flex:none;width:10px;height:10px;margin-top:9px;border-radius:50%;background:var(--gold)}
+</style>
+<section class="intro"><div class="wrap">
+  <p id="t-intro"></p>
+  <ul class="details" id="t-details"></ul>
+</div></section>
+
+<style>
+.formcard{margin:22px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 18px;box-shadow:0 2px 0 var(--line)}
+.formcard h2{font-size:22px;margin-bottom:16px}
+.row{margin-bottom:18px}
+.row>label,.row>.lbl{display:block;font-weight:700;margin-bottom:6px}
+.req{color:var(--gold);margin-inline-start:4px}
+input[type=text],input[type=tel],textarea,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,.opt:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--blue-d);margin:0}
+.note{background:#fff8de;border:1px solid #ecd98a;border-radius:10px;padding:10px 12px;color:#5a4a08}
+:root[data-theme="dark"] .note{background:#2b2610;border-color:#6a5a1c;color:#f0dc8c}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px 22px;cursor:pointer;background:var(--blue);color:#0b1013;width:100%;font-size:18px}
+.btn:hover{background:#74c3ee}
+.btn.gold{background:var(--gold);color:#15181c}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink);width:auto;font-size:15px;padding:9px 14px}
+.err{color:#b3261e;font-size:14px;margin-top:4px;min-height:0}
+.thanks{background:var(--card);border:2px solid var(--gold);border-radius:16px;padding:22px 18px;margin-top:22px}
+.thanks h2{margin-bottom:8px}
+</style>
+<main class="wrap" style="padding:0 16px 40px">
+  <form class="formcard" id="form" novalidate>
+    <h2 id="t-formtitle"></h2>
+    <div id="rows"></div>
+    <button class="btn" type="submit" id="t-submit"></button>
+    <p class="err" id="formerr" role="alert"></p>
+  </form>
+  <div class="thanks" id="thanks" hidden>
+    <h2>תודה!</h2>
+    <p id="t-thanks"></p>
+    <p><button class="btn gold" id="wa-open" type="button">פתיחת וואטסאפ לשליחה</button></p>
+    <p style="color:var(--muted);font-size:15px">אם וואטסאפ לא נפתח, אפשר להעתיק את ההודעה ולשלוח למספר 054-5413900.</p>
+    <p><button class="btn ghost" id="copy-msg" type="button">העתקת ההודעה</button> <button class="btn ghost" id="again" type="button">מילוי נוסף</button></p>
+  </div>
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:18px 16px 40px;color:var(--muted);font-size:14px}
+.foot .wrap{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.editor{background:var(--card);border:2px solid var(--blue);border-radius:16px;padding:18px;margin:22px 0}
+.editor h3{margin:0 0 12px;font-size:19px}
+.editor .f{margin-bottom:12px}
+.editor label.s{display:block;font-size:14px;color:var(--muted);margin-bottom:3px}
+.erow{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:var(--bg)}
+.erow .top{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}
+.erow .tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.erow .tools button{font:inherit;font-size:14px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.erow .tools .del{color:#b3261e;border-color:#e3b3af}
+.chk{display:flex;gap:6px;align-items:center;font-size:14px}
+.chk input{width:18px;height:18px}
+.bar{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center;z-index:5}
+.bar .btn{width:auto;font-size:16px;padding:10px 18px}
+.msg{font-size:14px;color:var(--muted);text-align:center;width:100%}
+</style>
+<div id="editor-host" class="wrap" style="padding:0 16px"></div>
+<footer class="foot"><div class="wrap">
+  <span>Giftbytami.com · 054-5413900</span>
+  <button class="btn ghost" id="edit-toggle" type="button" hidden>עריכת הדף והשאלון</button>
+</div></footer>
+<div class="bar" id="editbar" hidden>
+  <button class="btn" id="save-cfg" type="button">שמירת השינויים</button>
+  <button class="btn ghost" id="copy-cfg" type="button">העתקת ההגדרות</button>
+  <button class="btn ghost" id="reset-cfg" type="button">חזרה לברירת מחדל</button>
+  <button class="btn ghost" id="close-edit" type="button">סגירה</button>
+  <div class="msg" id="editmsg"></div>
+</div>
+
+<script>window.FORCE_EDIT=true;</script>
+<script>
+const WA = "972545413900";
+const DEFAULT_CFG = {
+  colors: {blue:"#5BB7E8", gold:"#C9A227", dark:"#15181c"},
+  title: "סדנה ליצירת סוכנים",
+  sub: "לבנות עוזרים חכמים שעובדים בשבילך בעסק",
+  intro: "בסדנה נבנה יחד סוכני בינה מלאכותית מעשיים, צעד אחר צעד, גם בלי רקע טכני. כדי להתאים את הסדנה אליכם, ממלאים שאלון קצר.",
+  details: [
+    "סדנה מעשית: יוצאים עם סוכן ראשון שבניתם בעצמכם",
+    "פרונטלי או בזום, לפי מה שנוח לכם",
+    "אם מארגנים קבוצה של 10 אנשים, אני מגיעה אליכם"
+  ],
+  formTitle: "השאלון",
+  submit: "שליחה",
+  thanks: "קיבלתי. אחזור אליכם בהקדם עם פרטי הסדנה.",
+  rows: [
+    {id:"name",type:"text",label:"שם",req:true},
+    {id:"phone",type:"tel",label:"טלפון",req:true},
+    {id:"tool",type:"choice",label:"באיזה כלי יש לך מנוי?",options:["Claude","ChatGPT","Gemini","כלי אחר","אין לי מנוי עדיין"],req:true},
+    {id:"mode",type:"choice",label:"מה עדיף לך?",options:["פרונטלי","זום"],req:true},
+    {id:"group",type:"choice",label:"אם מארגנים קבוצה של 10 אנשים אני מגיעה אליכם. יש לך קבוצה?",options:["כן, יש לי קבוצה של 10","אפשר לארגן","לא כרגע"],req:false},
+    {id:"learn",type:"textarea",label:"מה הייתם רוצים ללמוד?",req:false},
+    {id:"notes",type:"textarea",label:"הערות",req:false}
+  ]
+};
+const TYPES = {text:"שורת טקסט",tel:"טלפון",choice:"בחירה אחת",multi:"בחירה מרובה",textarea:"חלון פתוח",note:"הודעה (בלי שאלה)"};
+let cfg = JSON.parse(JSON.stringify(DEFAULT_CFG));
+let answers = {};
+let db = null, editMode = false;
+if ((location.hash === '#edit' || window.FORCE_EDIT)) {}
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const e = document.createElement(tag); for (const [k,v] of Object.entries(props)) { if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v; else e.setAttribute(k, v); } kids.forEach(c => e.append(c)); return e; };
+const uid = () => 'r' + Math.random().toString(36).slice(2, 8);
+
+function applyColors(){
+  const c = Object.assign({}, DEFAULT_CFG.colors, cfg.colors||{});
+  const r = document.documentElement.style;
+  r.setProperty('--blue', c.blue); r.setProperty('--gold', c.gold); r.setProperty('--ink', c.dark);
+}
+function renderTexts(){
+  applyColors();
+  $('t-title').textContent = cfg.title;
+  $('t-sub').textContent = cfg.sub;
+  $('t-intro').textContent = cfg.intro;
+  const ul = $('t-details'); ul.textContent = '';
+  cfg.details.filter(Boolean).forEach(t => ul.append(el('li', {text: t})));
+  $('t-formtitle').textContent = cfg.formTitle;
+  $('t-submit').textContent = cfg.submit;
+  $('t-thanks').textContent = cfg.thanks;
+  document.title = cfg.title;
+}
+
+function renderRows(){
+  const host = $('rows'); host.textContent = '';
+  cfg.rows.forEach(r => {
+    const row = el('div', {class:'row'});
+    if (r.type === 'note') { row.append(el('div', {class:'note', text:r.label})); host.append(row); return; }
+    const lab = el('label', {for:'f-'+r.id}); lab.append(r.label);
+    if (r.req) lab.append(el('span', {class:'req', text:'*'}));
+    if (r.type === 'choice' || r.type === 'multi') {
+      const l2 = el('div', {class:'lbl'}); l2.append(r.label); if (r.req) l2.append(el('span',{class:'req',text:'*'}));
+      row.append(l2);
+      const wrap = el('div', {class:'opts', role: r.type==='choice'?'radiogroup':'group'});
+      (r.options||[]).forEach((o,i) => {
+        const id = 'f-'+r.id+'-'+i;
+        const inp = el('input', {type: r.type==='choice'?'radio':'checkbox', name:'f-'+r.id, id, value:o});
+        const cur = answers[r.id];
+        if (r.type==='choice' ? cur===o : Array.isArray(cur)&&cur.includes(o)) inp.checked = true;
+        inp.addEventListener('change', () => {
+          if (r.type==='choice') answers[r.id] = o;
+          else { const a = new Set(answers[r.id]||[]); inp.checked ? a.add(o) : a.delete(o); answers[r.id] = [...a]; }
+          snap();
+        });
+        const lb = el('label', {class:'opt', for:id}); lb.append(inp, el('span',{text:o}));
+        wrap.append(lb);
+      });
+      row.append(wrap);
+    } else {
+      row.append(lab);
+      const inp = r.type === 'textarea' ? el('textarea', {id:'f-'+r.id}) : el('input', {id:'f-'+r.id, type: r.type==='tel'?'tel':'text', inputmode: r.type==='tel'?'tel':'text', autocomplete: r.type==='tel'?'tel':(r.id==='name'?'name':'off')});
+      inp.value = answers[r.id] || '';
+      inp.addEventListener('input', () => { answers[r.id] = inp.value; snap(); });
+      row.append(inp);
+    }
+    row.append(el('div', {class:'err', id:'e-'+r.id}));
+    host.append(row);
+  });
+}
+
+function snap(){ try { window.claude?.hot?.snapshot(() => ({answers})); } catch(e){} }
+
+function validate(){
+  let ok = true;
+  cfg.rows.forEach(r => {
+    const e = $('e-'+r.id); if (!e) return; e.textContent = '';
+    if (!r.req) return;
+    const v = answers[r.id];
+    const empty = v == null || (Array.isArray(v) ? v.length === 0 : String(v).trim() === '');
+    if (empty) { e.textContent = 'צריך למלא את השדה הזה'; ok = false; }
+    else if (r.type === 'tel' && String(v).replace(/\D/g,'').length < 9) { e.textContent = 'מספר הטלפון נראה קצר מדי'; ok = false; }
+  });
+  return ok;
+}
+
+function buildMessage(){
+  const lines = ['שלום תמי, מילאתי את השאלון: ' + cfg.title, ''];
+  cfg.rows.forEach(r => {
+    if (r.type === 'note') return;
+    const v = answers[r.id]; if (v == null || (Array.isArray(v) && !v.length) || String(v).trim()==='') return;
+    lines.push(r.label.replace(/[?]$/,'') + ': ' + (Array.isArray(v) ? v.join(', ') : String(v).trim()));
+  });
+  return lines.join('\n');
+}
+
+$('form').addEventListener('submit', async ev => {
+  ev.preventDefault();
+  $('formerr').textContent = '';
+  if (!validate()) { $('formerr').textContent = 'יש שדות שצריך להשלים'; return; }
+  const msg = buildMessage();
+  window.__msg = msg;
+  $('form').hidden = true; $('thanks').hidden = false;
+  window.scrollTo({top: $('thanks').offsetTop - 20, behavior:'smooth'});
+  try { if (db) await db.collection('leads').add({answers, labels: Object.fromEntries(cfg.rows.map(r=>[r.id,r.label])), at: Date.now()}); } catch(e){}
+});
+$('wa-open').addEventListener('click', () => { window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(window.__msg||''), '_blank'); });
+$('copy-msg').addEventListener('click', async () => { try { await navigator.clipboard.writeText(window.__msg||''); $('copy-msg').textContent = 'הועתק'; } catch(e){ $('copy-msg').textContent = 'אי אפשר להעתיק כאן'; } });
+$('again').addEventListener('click', () => { answers = {}; $('thanks').hidden = true; $('form').hidden = false; renderRows(); });
+
+/* ---------- editing ---------- */
+function field(label, value, onInput, multiline){
+  const f = el('div', {class:'f'}); f.append(el('label', {class:'s', text:label}));
+  const i = multiline ? el('textarea') : el('input', {type:'text'}); i.value = value; i.addEventListener('input', () => onInput(i.value)); f.append(i); return f;
+}
+function renderEditor(){
+  const host = $('editor-host'); host.textContent = '';
+  if (!editMode) return;
+  const box = el('div', {class:'editor'});
+  box.append(el('h3', {text:'צבעים'}));
+  const cr = el('div', {style:'display:flex;gap:16px;flex-wrap:wrap;margin-bottom:16px'});
+  [['blue','תכלת (כפתורים ואקצנטים)'],['gold','זהב (פסים וסימונים)'],['dark','כהה (רקע הכותרת והטקסט)']].forEach(([k,t]) => {
+    cfg.colors = cfg.colors || {}; const cur = cfg.colors[k] || DEFAULT_CFG.colors[k];
+    const w = el('label', {class:'s', style:'display:flex;flex-direction:column;gap:4px;font-size:14px'}); w.append(t);
+    const i = el('input', {type:'color', value:cur, style:'width:90px;height:44px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--bg)'});
+    i.addEventListener('input', () => { cfg.colors[k] = i.value; applyColors(); });
+    w.append(i); cr.append(w);
+  });
+  box.append(cr);
+  box.append(el('h3', {text:'עריכת מלל הדף'}));
+  box.append(field('כותרת', cfg.title, v => { cfg.title = v; renderTexts(); }));
+  box.append(field('כותרת משנה', cfg.sub, v => { cfg.sub = v; renderTexts(); }));
+  box.append(field('פסקת פתיחה', cfg.intro, v => { cfg.intro = v; renderTexts(); }, true));
+  box.append(field('פרטי הסדנה (שורה לכל פרט)', cfg.details.join('\n'), v => { cfg.details = v.split('\n'); renderTexts(); }, true));
+  box.append(field('כותרת השאלון', cfg.formTitle, v => { cfg.formTitle = v; renderTexts(); }));
+  box.append(field('טקסט כפתור השליחה', cfg.submit, v => { cfg.submit = v; renderTexts(); }));
+  box.append(field('הודעת תודה', cfg.thanks, v => { cfg.thanks = v; renderTexts(); }, true));
+  box.append(el('h3', {text:'שורות השאלון', style:'margin-top:18px'}));
+  cfg.rows.forEach((r, i) => {
+    const er = el('div', {class:'erow'});
+    const top = el('div', {class:'top'});
+    const li = el('input', {type:'text'}); li.value = r.label;
+    li.addEventListener('input', () => { r.label = li.value; renderRows(); });
+    const lw = el('div'); lw.append(el('label',{class:'s',text:'שם השורה'}), li);
+    const sel = el('select');
+    Object.entries(TYPES).forEach(([k,v]) => { const o = el('option', {value:k, text:v}); if (k===r.type) o.selected = true; sel.append(o); });
+    sel.addEventListener('change', () => { r.type = sel.value; if ((r.type==='choice'||r.type==='multi') && !r.options) r.options = ['אפשרות 1','אפשרות 2']; renderRows(); renderEditor(); });
+    const sw = el('div'); sw.append(el('label',{class:'s',text:'סוג'}), sel);
+    top.append(lw, sw); er.append(top);
+    if (r.type==='choice'||r.type==='multi') {
+      const ta = el('textarea'); ta.value = (r.options||[]).join('\n');
+      ta.addEventListener('input', () => { r.options = ta.value.split('\n').map(s=>s.trim()).filter(Boolean); renderRows(); });
+      const w = el('div', {class:'f', style:'margin-top:10px'}); w.append(el('label',{class:'s',text:'אפשרויות (אפשרות בכל שורה)'}), ta); er.append(w);
+    }
+    const tools = el('div', {class:'tools'});
+    if (r.type !== 'note') {
+      const c = el('label', {class:'chk'}); const ck = el('input', {type:'checkbox'}); ck.checked = !!r.req;
+      ck.addEventListener('change', () => { r.req = ck.checked; renderRows(); }); c.append(ck, 'חובה'); tools.append(c);
+    }
+    const mk = (t, fn, cls) => { const b = el('button', {type:'button', text:t, class:cls||''}); b.addEventListener('click', fn); return b; };
+    tools.append(
+      mk('למעלה', () => { if (i>0) { [cfg.rows[i-1],cfg.rows[i]]=[cfg.rows[i],cfg.rows[i-1]]; renderRows(); renderEditor(); } }),
+      mk('למטה', () => { if (i<cfg.rows.length-1) { [cfg.rows[i+1],cfg.rows[i]]=[cfg.rows[i],cfg.rows[i+1]]; renderRows(); renderEditor(); } }),
+      mk('מחיקת שורה', () => { cfg.rows.splice(i,1); renderRows(); renderEditor(); }, 'del')
+    );
+    er.append(tools); box.append(er);
+  });
+  const add = el('button', {type:'button', class:'btn gold', text:'הוספת שורה', style:'margin-top:4px'});
+  add.addEventListener('click', () => { cfg.rows.push({id:uid(), type:'text', label:'שורה חדשה', req:false}); renderRows(); renderEditor(); });
+  box.append(add);
+  host.append(box);
+}
+function setEdit(on){
+  editMode = on; $('editbar').hidden = !on; $('edit-toggle').hidden = on || !(location.hash === '#edit' || window.FORCE_EDIT); renderEditor();
+  if (on) window.scrollTo({top: $('editor-host').offsetTop - 10, behavior:'smooth'});
+}
+$('edit-toggle').addEventListener('click', () => setEdit(true));
+$('close-edit').addEventListener('click', () => setEdit(false));
+$('reset-cfg').addEventListener('click', () => { cfg = JSON.parse(JSON.stringify(DEFAULT_CFG)); renderTexts(); renderRows(); renderEditor(); $('editmsg').textContent = 'חזר לברירת המחדל. לחצי שמירה כדי לקבע.'; });
+$('copy-cfg').addEventListener('click', async () => { try { await navigator.clipboard.writeText(JSON.stringify(cfg, null, 2)); $('editmsg').textContent = 'ההגדרות הועתקו'; } catch(e){ $('editmsg').textContent = 'אי אפשר להעתיק כאן'; } });
+$('save-cfg').addEventListener('click', () => {
+  try { localStorage.setItem('agentsCfg', JSON.stringify(cfg)); $('editmsg').textContent = 'נשמר בדפדפן הזה בלבד. כדי שיופיע לכולם, העתיקי את ההגדרות ושלחי לי.'; }
+  catch(e) { $('editmsg').textContent = 'אי אפשר לשמור כאן. העתיקי את ההגדרות ושלחי לי.'; }
+});
+
+/* ---------- start ---------- */
+function start(d){
+  if (d && d.answers) answers = d.answers;
+  renderTexts(); renderRows();
+}
+start({});
+(async () => {
+  let c = null;
+  try { const r = await fetch((window.FORCE_EDIT?'../':'')+'config.json', {cache:'no-store'}); if (r.ok) c = await r.json(); } catch(e){}
+  try { const l = localStorage.getItem('agentsCfg'); if (l && (location.hash === '#edit' || window.FORCE_EDIT)) c = JSON.parse(l); } catch(e){}
+  if (c && Array.isArray(c.rows)) { cfg = Object.assign({}, DEFAULT_CFG, c); renderTexts(); renderRows(); }
+  if ((location.hash === '#edit' || window.FORCE_EDIT)) { $('edit-toggle').hidden = false; }
+})();
+</script>
+</body>
+</html>

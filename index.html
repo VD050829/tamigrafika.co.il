@@ -208,6 +208,7 @@
       <button id="tab3d" class="tab" onclick="showTab('3d')">🧊 תלת ממד</button>
       <button id="tabLaser" class="tab" onclick="showTab('laser')">🔦 לייזר</button>
       <button id="tabEmb" class="tab" onclick="showTab('emb')">🧵 רקמה</button>
+      <button id="tabPaper" class="tab" onclick="showTab('paper')">🖨 דפי A4</button>
     </div>
     <div id="panelPub" style="display:none">
       <h3 style="margin-top:0">📣 תבניות לפרסום</h3>
@@ -248,6 +249,13 @@
         <button onclick="pubQuote()">🧾 הצעת מחיר A4</button>
         <p class="hint">מחליפים את הפרטים בלחיצה כפולה על כל טקסט, ומורידים PDF.</p>
       </details>
+      <details class="coll">
+        <summary>🌐 דפי נחיתה <span class="cnt">1 דף</span></summary>
+        <div class="sub">סדנאות</div>
+        <button class="main" onclick="window.open('agents/edit/','_blank')">🤖 סדנה ליצירת סוכנים – עריכה</button>
+        <button onclick="window.open('agents/','_blank')">👁 סדנה ליצירת סוכנים – הדף ללקוחות</button>
+        <p class="hint">דף נחיתה עם שאלון: שם, טלפון, כלי מנוי, פרונטלי או זום ועוד. בגרסת העריכה אפשר לשנות מלל וצבעים ולהוסיף או למחוק שורות.</p>
+      </details>
     </div>
     <div id="panel3d" style="display:none">
       <h3 style="margin-top:0">🧊 תלת ממד</h3>
@@ -258,6 +266,148 @@
         <div class="embCard"><img src="files/3d/rachel-imenu.png" alt="🤍 רחל אמנו" loading="lazy"><div><b>🤍 רחל אמנו</b><small>10×15 ס״מ · מרקם אבן ירושלמית · תלייה מאחור</small><div class="embBtns"><button onclick="downloadURL('files/3d/rachel-imenu-10x15.3mf','rachel-imenu-10x15.3mf')">3MF</button><button onclick="downloadURL('files/3d/rachel-imenu-10x15.stl','rachel-imenu-10x15.stl')">STL</button></div></div></div>
         <div class="embCard"><img src="files/3d/nerot-shabbat.png" alt="🕯️ הדלקת נרות שבת" loading="lazy"><div><b>🕯️ הדלקת נרות שבת</b><small>10×15 ס״מ · מרקם אבן ירושלמית · תלייה מאחור</small><div class="embBtns"><button onclick="downloadURL('files/3d/nerot-shabbat-10x15.3mf','nerot-shabbat-10x15.3mf')">3MF</button><button onclick="downloadURL('files/3d/nerot-shabbat-10x15.stl','nerot-shabbat-10x15.stl')">STL</button></div></div></div>
         <p class="hint">3MF – במבו, פרוסה וקורה · STL – כל תוכנה. הדפסה שטוחה על הגב, בלי תמיכות. אפשר להחליף צבע פילמנט בגובה הטקסט לכיתוב בצבע אחר.</p>
+      </details>
+      <details class="coll" id="deskGadgets"><summary>🖥 גאדג׳טים לשולחן העבודה <span class="cnt">11 פריטים</span></summary>
+        <div class="embCard"><img src="files/3d/desk2/tv.png" alt="🖥 טלוויזיה לפתקים" loading="lazy"><div><b>🖥 טלוויזיה לפתקים</b><small>תא פתקים 76 מ״מ · כפתורים וחריצי רמקול · חריץ לעט · אנטנה נפרדת</small><div class="embBtns"><button onclick="downloadURL('files/3d/desk2/tv-body.stl','desk-tv-body.stl')">גוף</button><button onclick="downloadURL('files/3d/desk2/tv-antenna.stl','desk-tv-antenna.stl')">אנטנה</button></div></div></div>
+        <div class="embCard"><img src="files/3d/desk2/bin.png" alt="🗑 פח עם גלגל – מעמד עטים" loading="lazy"><div><b>🗑 פח עם גלגל – מעמד עטים</b><small>מכסה על ציר (פין נפרד) · צלעות וגלגל · חלול לעטים</small><div class="embBtns"><button onclick="downloadURL('files/3d/desk2/bin-body.stl','desk-bin-body.stl')">גוף</button><button onclick="downloadURL('files/3d/desk2/bin-lid.stl','desk-bin-lid.stl')">מכסה</button><button onclick="downloadURL('files/3d/desk2/bin-pin.stl','desk-bin-pin.stl')">פין</button></div></div></div>
+        <div class="embCard"><img src="files/3d/desk2/arcade.png" alt="🕹 מכונת ארקייד – מארגן" loading="lazy"><div><b>🕹 מכונת ארקייד – מארגן</b><small>שני תאים לעטים · מסך, ג׳ויסטיק וכפתורים בתבליט</small><div class="embBtns"><button onclick="downloadURL('files/3d/desk2/arcade-all.stl','desk-arcade-all.stl')">קובץ אחד</button></div></div></div>
+        <div class="embCard"><img src="files/3d/desk2/washer.png" alt="🧺 מכונת כביסה – קופסת מפיות" loading="lazy"><div><b>🧺 מכונת כביסה – קופסת מפיות</b><small>אשנב עגול · מכסה עם 4 יתדות</small><div class="embBtns"><button onclick="downloadURL('files/3d/desk2/washer-body.stl','desk-washer-body.stl')">גוף</button><button onclick="downloadURL('files/3d/desk2/washer-lid.stl','desk-washer-lid.stl')">מכסה</button></div></div></div>
+        <div class="embCard"><img src="files/3d/desk2/toaster.png" alt="🍞 טוסטר – מתקן מפיות" loading="lazy"><div><b>🍞 טוסטר – מתקן מפיות</b><small>חריץ מפיות למעלה · מגירה תחתונה · ידית וכפתור</small><div class="embBtns"><button onclick="downloadURL('files/3d/desk2/toaster-body.stl','desk-toaster-body.stl')">גוף</button><button onclick="downloadURL('files/3d/desk2/toaster-tray.stl','desk-toaster-tray.stl')">מגירה</button></div></div></div>
+        <div class="embCard"><img src="files/3d/desk2/typewriter.png" alt="⌨️ מכונת כתיבה – מחזיק פתקים" loading="lazy"><div><b>⌨️ מכונת כתיבה – מחזיק פתקים</b><small>מקלדת בתבליט · גליל · משטח משופע לפתקים 76 מ״מ</small><div class="embBtns"><button onclick="downloadURL('files/3d/desk2/typewriter-all.stl','desk-typewriter-all.stl')">קובץ אחד</button></div></div></div>
+              <div class="embCard"><img src="files/3d/desk/penholder.png" alt="🗑 מעמד עטים בצורת פח" loading="lazy"><div><b>(גרסה פשוטה) 🗑 מעמד עטים בצורת פח</b><small>Ø80 · גובה 100 מ״מ · 16 חריצים</small><div class="embBtns"><button onclick="downloadURL('files/3d/desk/penholder.stl','desk-penholder.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/desk/penholder.png" alt="🗑 מעמד עטים פח – קטן" loading="lazy"><div><b>(גרסה פשוטה) 🗑 מעמד עטים פח – קטן</b><small>Ø60 · גובה 75 מ״מ</small><div class="embBtns"><button onclick="downloadURL('files/3d/desk/penholder-mini.stl','desk-penholder-mini.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/desk/tv.png" alt="📺 קופסת פתקים טלוויזיה – גוף" loading="lazy"><div><b>(גרסה פשוטה) 📺 קופסת פתקים טלוויזיה – גוף</b><small>125×95×64 מ״מ · מחזיק בלוק 76×76</small><div class="embBtns"><button onclick="downloadURL('files/3d/desk/tv-body.stl','desk-tv-body.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/desk/tv.png" alt="📺 לוח גב" loading="lazy"><div><b>(גרסה פשוטה) 📺 לוח גב</b><small>נכנס במסילה מהצד</small><div class="embBtns"><button onclick="downloadURL('files/3d/desk/tv-back.stl','desk-tv-back.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/desk/tv.png" alt="📺 אנטנה" loading="lazy"><div><b>(גרסה פשוטה) 📺 אנטנה</b><small>V · יתדות לגוף</small><div class="embBtns"><button onclick="downloadURL('files/3d/desk/tv-antenna.stl','desk-tv-antenna.stl')">STL</button></div></div></div>
+        <p class="hint">המידות הן הערכה – מדפיסים ניסיון (לוח הגב והיתדות) לפני מכירה. לשימוש משרדי ולקישוט.</p>
+      
+      </details>
+      <details class="coll" id="giftVessels"><summary>🎁 כלים למתנות <span class="cnt">6 קבצים</span></summary>
+        <p class="hint">כוס צפה על צלחת: כוס, צלחת וזרוע שמחזיקה אותה באוויר. ממלאים בממתקים ופרחים. לקישוט בלבד, לא למגע עם אוכל – הממתקים נשארים עטופים.</p>
+        <div class="embCard"><img src="files/3d/gifts/floating-cup-assembled.png" alt="🫖 כוס צפה – ההרכבה" loading="lazy"><div><b>🫖 כוס צפה – ההרכבה</b><small>כך זה נראה אחרי חיבור</small></div></div>
+        <div class="embCard"><img src="files/3d/gifts/floating-cup-saucer.png" alt="צלחת" loading="lazy"><div><b>צלחת</b><small>Ø140 מ״מ · שקע לזרוע</small><div class="embBtns"><button onclick="downloadURL('files/3d/gifts/floating-cup-saucer.stl','gift-floating-cup-saucer.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/gifts/floating-cup-cup.png" alt="כוס" loading="lazy"><div><b>כוס</b><small>פתח Ø85 · גובה 60 מ״מ · מודפסת עם הפתח למעלה</small><div class="embBtns"><button onclick="downloadURL('files/3d/gifts/floating-cup-cup.stl','gift-floating-cup-cup.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/gifts/floating-cup-arm.png" alt="זרוע" loading="lazy"><div><b>זרוע</b><small>מוט Ø10 · יתדות לצלחת ולכוס</small><div class="embBtns"><button onclick="downloadURL('files/3d/gifts/floating-cup-arm.stl','gift-floating-cup-arm.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/gifts/vintage-cup-assembled.png" alt="🌸 כוס צפה וינטאג׳ – ההרכבה" loading="lazy"><div><b>🌸 כוס צפה וינטאג׳ – ההרכבה</b><small>רגל, חריצים וידית לולאה</small></div></div>
+        <div class="embCard"><img src="files/3d/gifts/vintage-cup-saucer.png" alt="צלחת וינטאג׳" loading="lazy"><div><b>צלחת וינטאג׳</b><small>Ø145 מ״מ · שוליים מסולסלים</small><div class="embBtns"><button onclick="downloadURL('files/3d/gifts/vintage-cup-saucer.stl','gift-vintage-cup-saucer.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/gifts/vintage-cup-cup.png" alt="כוס וינטאג׳" loading="lazy"><div><b>כוס וינטאג׳</b><small>Ø88 · גובה 68 מ״מ · ידית לולאה</small><div class="embBtns"><button onclick="downloadURL('files/3d/gifts/vintage-cup-cup.stl','gift-vintage-cup-cup.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/gifts/vintage-cup-arm.png" alt="זרוע חזקה" loading="lazy"><div><b>זרוע חזקה</b><small>מוט Ø12 · יתדות לצלחת ולרגל הכוס</small><div class="embBtns"><button onclick="downloadURL('files/3d/gifts/vintage-cup-arm.stl','gift-vintage-cup-arm.stl')">STL</button></div></div></div>
+        <p class="hint">המידות הן הערכה – מדפיסים ניסיון לפני מכירה ובודקים שהיתדות יושבות טוב.</p>
+      </details>
+      <details class="coll" id="bagCharms"><summary>👜 תליוני תיק (Bag Charm) <span class="cnt">45 קבצים</span></summary>
+        <div class="embCard"><img src="files/3d/charms/handbag.png" alt="👜 תליון תיק יד קטן" loading="lazy"><div><b>👜 תליון תיק יד קטן</b><small>46×20×28 מ״מ · חריצי שמרטף · ידית לטבעת</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/handbag.stl','bagcharm-handbag.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/charms/initial.png" alt="🔤 תליון אות עם לב" loading="lazy"><div><b>🔤 תליון אות עם לב</b><small>אות בועתית ולב קטן · חור לטבעת Ø5</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/initial.stl','bagcharm-initial.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/charms/star.png" alt="⭐ תליון כוכב מחורץ" loading="lazy"><div><b>⭐ תליון כוכב מחורץ</b><small>כוכב 5 קצוות עם חריצים · הדפסה שטוחה</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/star.stl','bagcharm-star.stl')">STL</button></div></div></div>
+        <details class="coll"><summary>🔤 אותיות A–Z לתיק <span class="cnt">26 קבצים</span></summary>
+          <p class="hint">אות בועתית עם חור לטבעת Ø5 · גובה 34 מ״מ · הדפסה שטוחה בלי תמיכות. לחצי על האות להורדת STL.</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;direction:ltr">
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-A.stl','bagcharm-letter-A.stl')">A</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-B.stl','bagcharm-letter-B.stl')">B</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-C.stl','bagcharm-letter-C.stl')">C</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-D.stl','bagcharm-letter-D.stl')">D</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-E.stl','bagcharm-letter-E.stl')">E</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-F.stl','bagcharm-letter-F.stl')">F</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-G.stl','bagcharm-letter-G.stl')">G</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-H.stl','bagcharm-letter-H.stl')">H</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-I.stl','bagcharm-letter-I.stl')">I</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-J.stl','bagcharm-letter-J.stl')">J</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-K.stl','bagcharm-letter-K.stl')">K</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-L.stl','bagcharm-letter-L.stl')">L</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-M.stl','bagcharm-letter-M.stl')">M</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-N.stl','bagcharm-letter-N.stl')">N</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-O.stl','bagcharm-letter-O.stl')">O</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-P.stl','bagcharm-letter-P.stl')">P</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-Q.stl','bagcharm-letter-Q.stl')">Q</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-R.stl','bagcharm-letter-R.stl')">R</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-S.stl','bagcharm-letter-S.stl')">S</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-T.stl','bagcharm-letter-T.stl')">T</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-U.stl','bagcharm-letter-U.stl')">U</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-V.stl','bagcharm-letter-V.stl')">V</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-W.stl','bagcharm-letter-W.stl')">W</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-X.stl','bagcharm-letter-X.stl')">X</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-Y.stl','bagcharm-letter-Y.stl')">Y</button>
+            <button style="font-size:22px;font-weight:700;padding:10px 0;border-radius:10px;border:2px solid #C9A227;background:#fff;color:#1a1a1a" onclick="downloadURL('files/3d/charms/letter-Z.stl','bagcharm-letter-Z.stl')">Z</button>
+          </div>
+        </details>
+        <details class="coll"><summary>✨ חלקי קישוט לתליון <span class="cnt">7 קבצים</span></summary>
+          <div class="embCard"><img src="files/3d/charms/deco-heart.png" alt="❤️ לב" loading="lazy"><div><b>❤️ לב</b><small>לב סימטרי · לולאה עם חור Ø5</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/deco-heart.stl','bagcharm-deco-heart.stl')">STL</button></div></div></div>
+          <div class="embCard"><img src="files/3d/charms/deco-butterfly.png" alt="🦋 פרפר" loading="lazy"><div><b>🦋 פרפר</b><small>ארבעה כנפיים · חור לטבעת Ø5</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/deco-butterfly.stl','bagcharm-deco-butterfly.stl')">STL</button></div></div></div>
+          <div class="embCard"><img src="files/3d/charms/deco-clover.png" alt="🍀 תלתן" loading="lazy"><div><b>🍀 תלתן</b><small>ארבעה עלים · חור לטבעת Ø5 · הדפסה שטוחה</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/deco-clover.stl','bagcharm-deco-clover.stl')">STL</button></div></div></div>
+          <div class="embCard"><img src="files/3d/charms/deco-flower.png" alt="🌸 פרח" loading="lazy"><div><b>🌸 פרח</b><small>חמישה עלי כותרת · חור לטבעת Ø5</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/deco-flower.stl','bagcharm-deco-flower.stl')">STL</button></div></div></div>
+          <div class="embCard"><img src="files/3d/charms/deco-bow.png" alt="🎀 פפיון" loading="lazy"><div><b>🎀 פפיון</b><small>פפיון פשוט · חור לטבעת Ø5</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/deco-bow.stl','bagcharm-deco-bow.stl')">STL</button></div></div></div>
+          <div class="embCard"><img src="files/3d/charms/deco-crown.png" alt="👑 כתר קטן" loading="lazy"><div><b>👑 כתר קטן</b><small>כתר שטוח · חור לטבעת Ø5</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/deco-crown.stl','bagcharm-deco-crown.stl')">STL</button></div></div></div>
+          <div class="embCard"><img src="files/3d/charms/deco-bead.png" alt="⚪ חרוז עגול גדול" loading="lazy"><div><b>⚪ חרוז עגול גדול</b><small>20 מ״מ · מדפיסים עומד</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/deco-bead.stl','bagcharm-deco-bead.stl')">STL</button></div></div></div>
+          <p class="hint">הדפסה שטוחה, בלי תמיכות. המידות הן הערכה – מדפיסים ניסיון לפני מכירה.</p>
+        </details>
+        <details class="coll"><summary>📿 חרוזים להשחלה <span class="cnt">5 קבצים</span></summary>
+          <div class="embCard"><img src="files/3d/charms/bead-ball.png" alt="⚪ חרוז כדור" loading="lazy"><div><b>⚪ חרוז כדור</b><small>חור 3 מ״מ להשחלה</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/bead-ball.stl','bagcharm-bead-ball.stl')">STL</button></div></div></div>
+          <div class="embCard"><img src="files/3d/charms/bead-cube.png" alt="🧊 חרוז קובייה" loading="lazy"><div><b>🧊 חרוז קובייה</b><small>חור 3 מ״מ להשחלה</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/bead-cube.stl','bagcharm-bead-cube.stl')">STL</button></div></div></div>
+          <div class="embCard"><img src="files/3d/charms/bead-tube.png" alt="📏 חרוז צינורית" loading="lazy"><div><b>📏 חרוז צינורית</b><small>חור 3 מ״מ להשחלה</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/bead-tube.stl','bagcharm-bead-tube.stl')">STL</button></div></div></div>
+          <div class="embCard"><img src="files/3d/charms/bead-disc.png" alt="🪙 חרוז דיסק" loading="lazy"><div><b>🪙 חרוז דיסק</b><small>חור 3 מ״מ להשחלה</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/bead-disc.stl','bagcharm-bead-disc.stl')">STL</button></div></div></div>
+          <div class="embCard"><img src="files/3d/charms/bead-flower.png" alt="🌼 חרוז פרח" loading="lazy"><div><b>🌼 חרוז פרח</b><small>חור 3 מ״מ להשחלה</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/bead-flower.stl','bagcharm-bead-flower.stl')">STL</button></div></div></div>
+          <p class="hint">חור 3 מ״מ לחוט או שרשרת, גודל 8–14 מ״מ. המידות הן הערכה – מדפיסים ניסיון.</p>
+        </details>
+        <details class="coll"><summary>⛓ שרשרת וחוליות <span class="cnt">4 קבצים</span></summary>
+          <div class="embCard"><img src="files/3d/charms/chain-5.png" alt="⛓ שרשרת 5 חוליות (מודפסת בבת אחת)" loading="lazy"><div><b>⛓ שרשרת 5 חוליות (מודפסת בבת אחת)</b><small>108 מ״מ · שרשרת צירים שטוחה · דורשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/chain-5.stl','bagcharm-chain-5.stl')">STL</button></div></div></div>
+          <div class="embCard"><img src="files/3d/charms/chain-link.png" alt="🔗 חוליה אליפטית" loading="lazy"><div><b>🔗 חוליה אליפטית</b><small>22×12 מ״מ · חוט 3 מ״מ</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/chain-link.stl','bagcharm-chain-link.stl')">STL</button></div></div></div>
+          <div class="embCard"><img src="files/3d/charms/chain-open.png" alt="🔓 חוליה פתוחה" loading="lazy"><div><b>🔓 חוליה פתוחה</b><small>20×11 מ״מ · רווח 1.5 מ״מ · עדיף PETG</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/chain-open.stl','bagcharm-chain-open.stl')">STL</button></div></div></div>
+          <div class="embCard"><img src="files/3d/charms/chain-ring.png" alt="⭕ טבעת לתיק" loading="lazy"><div><b>⭕ טבעת לתיק</b><small>Ø18 חיצוני · Ø12 פנימי</small><div class="embBtns"><button onclick="downloadURL('files/3d/charms/chain-ring.stl','bagcharm-chain-ring.stl')">STL</button></div></div></div>
+          <p class="hint">הדפסה שטוחה, בלי תמיכות. המידות הן הערכה – מדפיסים ניסיון לפני מכירה.</p>
+        </details>
+        <p class="hint">הדפסה שטוחה, בלי תמיכות. המידות הן הערכה – מדפיסים ניסיון לפני מכירה. טבעת למפתחות נקנית בנפרד.</p>
+      </details>
+      <details class="coll" id="tubishvat3d"><summary>🌳 ט״ו בשבט <span class="cnt">1 פריט</span></summary>
+        <div class="embCard"><img src="files/3d/tubishvat/planter.png" alt="עציץ עם ענן גשם" loading="lazy"><div><b>☁️ עציץ עם ענן גשם (גרסה ראשונה)</b><small>ענן חלול ששופכים אליו מים · 11 חורי טפטוף · זרוע שמחזיקה אותו מעל העציץ · לצמחים בלבד · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/tubishvat/cloud-pot.stl','tubishvat-cloud-pot.stl')">עציץ וזרוע</button><button onclick="downloadURL('files/3d/tubishvat/cloud.stl','tubishvat-cloud.stl')">ענן</button></div></div></div>
+      </details>
+      <details class="coll" id="purim3d"><summary>🎭 פורים <span class="cnt">20 פריטים</span></summary>
+        <div class="embCard"><img src="files/3d/purim/hamantash-box.png" alt="קופסת אוזן המן" loading="lazy"><div><b>🔺 קופסת אוזן המן</b><small>משולש 85 מ״מ · מכסה על ציר · שיבוץ למילוי · לממתקים עטופים בלבד · 4 קבצים</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/hamantash-box-base.stl','purim-hamantash-box-base.stl')">בסיס</button><button onclick="downloadURL('files/3d/purim/hamantash-box-lid.stl','purim-hamantash-box-lid.stl')">מכסה</button><button onclick="downloadURL('files/3d/purim/hamantash-box-inlay.stl','purim-hamantash-box-inlay.stl')">שיבוץ</button><button onclick="downloadURL('files/3d/purim/hamantash-box-pin.stl','purim-hamantash-box-pin.stl')">פין</button></div></div></div>
+              <div class="embCard"><img src="files/3d/purim/rattle.png" alt="רעשן" loading="lazy"><div><b>🔔 רעשן (גרסה ראשונה)</b><small>מסגרת רשת + גלגל שיניים חופשי · הדפסה במקום · לא לילדים קטנים · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/rattle.stl','purim-rattle.stl')">STL</button></div></div></div>
+              <div class="embCard"><img src="files/3d/purim/mask-curved.png" alt="🎭 מסכה מעוגלת" loading="lazy"><div><b>🎭 מסכה מעוגלת</b><small>מסכה מעוגלת לתצוגה או לקישוט · רדיוס 160 מ״מ · פשוטה · גרסה ראשונה · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/mask-curved-mask_curved.stl','purim-mask-curved-mask_curved.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/purim/crown-ring.png" alt="👑 כתר טבעת עם רשת" loading="lazy"><div><b>👑 כתר טבעת עם רשת</b><small>טבעת סגורה Ø150 × גובה 56 מ״מ · רשת יהלומים · גרסה ראשונה · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/crown-ring-lattice_crown_ring.stl','purim-crown-ring-lattice_crown_ring.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/purim/jester-box.png" alt="🃏 קופסת ליצן" loading="lazy"><div><b>🃏 קופסת ליצן</b><small>קופסה עם כובע ליצן כמכסה · לממתקים עטופים בלבד · גרסה ראשונה · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/jester-box-jester_box_base.stl','purim-jester-box-jester_box_base.stl')">קופסה</button><button onclick="downloadURL('files/3d/purim/jester-box-jester_box_lid.stl','purim-jester-box-jester_box_lid.stl')">מכסה</button><button onclick="downloadURL('files/3d/purim/jester-box-jester_hat_lid.stl','purim-jester-box-jester_hat_lid.stl')">כובע ליצן</button></div></div></div>
+        <div class="embCard"><img src="files/3d/purim/stamp.png" alt="🔖 לוחית "פורים שמח"" loading="lazy"><div><b>🔖 לוחית "פורים שמח"</b><small>כיתוב בעברית בולט · אין עדיין בדיקת קריאות · גרסה ראשונה · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/stamp-stamp_plaque.stl','purim-stamp-stamp_plaque.stl')">לוחית</button><button onclick="downloadURL('files/3d/purim/stamp-stamp_text.stl','purim-stamp-stamp_text.stl')">כיתוב</button></div></div></div>
+        <div class="embCard"><img src="files/3d/purim/wand.png" alt="⭐ שרביט כוכב" loading="lazy"><div><b>⭐ שרביט כוכב</b><small>ראש כוכב ומוט בשני חלקים · חלקים נפרדים להרכבה · גרסה ראשונה · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/wand-star_wand_head2.stl','purim-wand-star_wand_head2.stl')">ראש</button><button onclick="downloadURL('files/3d/purim/wand-star_wand_upper.stl','purim-wand-star_wand_upper.stl')">מוט עליון</button><button onclick="downloadURL('files/3d/purim/wand-star_wand_lower.stl','purim-wand-star_wand_lower.stl')">מוט תחתון</button></div></div></div>
+        <div class="embCard"><img src="files/3d/purim/cutter-hamantash.png" alt="🍪 חותך אוזן המן" loading="lazy"><div><b>🍪 חותך אוזן המן</b><small>חותך בצורת משולש עם קצה קהה · לבצק, ניקוי יסודי · גרסה ראשונה · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/cutter-hamantash-cutter_hamantash.stl','purim-cutter-hamantash-cutter_hamantash.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/purim/cutter-mask.png" alt="🍪 חותך מסכה" loading="lazy"><div><b>🍪 חותך מסכה</b><small>חותך בצורת מסכה · לבצק, ניקוי יסודי · גרסה ראשונה · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/cutter-mask-cutter_mask.stl','purim-cutter-mask-cutter_mask.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/purim/cutter-clown.png" alt="🍪 חותך ליצן" loading="lazy"><div><b>🍪 חותך ליצן</b><small>חותך בצורת ליצן · לבצק, ניקוי יסודי · גרסה ראשונה · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/cutter-clown-cutter_clown.stl','purim-cutter-clown-cutter_clown.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/purim/charm-hamantash.png" alt="🔑 תליון אוזן המן" loading="lazy"><div><b>🔑 תליון אוזן המן</b><small>לתיק או למחזיק מפתחות · גרסה ראשונה · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/charm-hamantash-charm_hamantash.stl','purim-charm-hamantash-charm_hamantash.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/purim/charm-mask.png" alt="🔑 תליון מסכה" loading="lazy"><div><b>🔑 תליון מסכה</b><small>לתיק או למחזיק מפתחות · גרסה ראשונה · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/charm-mask-charm_mask.stl','purim-charm-mask-charm_mask.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/purim/charm-crown.png" alt="🔑 תליון כתר" loading="lazy"><div><b>🔑 תליון כתר</b><small>לתיק או למחזיק מפתחות · גרסה ראשונה · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/charm-crown-charm_crown.stl','purim-charm-crown-charm_crown.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/purim/charm-noisemaker.png" alt="🔑 תליון רעשן" loading="lazy"><div><b>🔑 תליון רעשן</b><small>לתיק או למחזיק מפתחות · גרסה ראשונה · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/charm-noisemaker-charm_noisemaker.stl','purim-charm-noisemaker-charm_noisemaker.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/purim/charm-jester.png" alt="🔑 תליון כובע ליצן (חלש)" loading="lazy"><div><b>🔑 תליון כובע ליצן (חלש)</b><small>נראה דומה לכתר, מיועד לבנייה מחדש · גרסה ראשונה · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/charm-jester-charm_jester_hat.stl','purim-charm-jester-charm_jester_hat.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/purim/chain-link.png" alt="⛓ חוליית שרשרת" loading="lazy"><div><b>⛓ חוליית שרשרת</b><small>חוליה לחיבור תליונים · גרסה ראשונה · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/chain-link-chain_link.stl','purim-chain-link-chain_link.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/purim/headband-cat.png" alt="🐱 קשת אוזני חתול" loading="lazy"><div><b>🐱 קשת אוזני חתול</b><small>קשת לראש · לתחפושת · גרסה ראשונה · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/headband-cat-cat_ears_headband.stl','purim-headband-cat-cat_ears_headband.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/purim/headband-horns.png" alt="😈 קשת קרניים" loading="lazy"><div><b>😈 קשת קרניים</b><small>קשת לראש · לתחפושת · גרסה ראשונה · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/headband-horns-horns_headband.stl','purim-headband-horns-horns_headband.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/purim/fish.png" alt="🐟 דג גמיש (חלש)" loading="lazy"><div><b>🐟 דג גמיש (חלש)</b><small>נראה כשרשרת דיסקים, מיועד לבנייה מחדש · גרסה ראשונה · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/fish-fish_flex.stl','purim-fish-fish_flex.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/purim/tag-hebrew.png" alt="🏷 תווית עברית" loading="lazy"><div><b>🏷 תווית עברית</b><small>תווית למשלוח מנות · גרסה ראשונה · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/purim/tag-hebrew-tag_hebrew.stl','purim-tag-hebrew-tag_hebrew.stl')">STL</button></div></div></div>
+      </details>
+      <details class="coll" id="passover3d"><summary>🍷 פסח <span class="cnt">8 פריטים</span></summary>
+        <div class="embCard"><img src="files/3d/passover/seder-plate.png" alt="🍽 קערת סדר (גרסה ראשונה)" loading="lazy"><div><b>🍽 קערת סדר (גרסה ראשונה)</b><small>מגש 10 צלעות 232 מ״מ + 6 תאי משושה ותא מרכזי · לתצוגה והגשה בלבד, לא למגע ישיר עם אוכל (אוכל על נייר אפייה או מפית) · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/passover/seder-plate-tray.stl','passover-seder-plate-tray.stl')">מגש</button></div></div></div>
+        <div class="embCard"><img src="files/3d/passover/bowl.png" alt="🥣 קערית לקערת סדר – 6 כיתובים (גרסה ראשונה)" loading="lazy"><div><b>🥣 קערית לקערת סדר – 6 כיתובים (גרסה ראשונה)</b><small>קערית משושה 62 מ״מ עם לשונית וכיתוב בולט בתחתית · הכיתוב נבדק רק בזרוע · לתצוגה והגשה בלבד, לא למגע ישיר עם אוכל (אוכל על נייר אפייה או מפית) · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/passover/bowl-zroa.stl','passover-bowl-zroa.stl')">זרוע</button><button onclick="downloadURL('files/3d/passover/bowl-beitza.stl','passover-bowl-beitza.stl')">ביצה</button><button onclick="downloadURL('files/3d/passover/bowl-maror.stl','passover-bowl-maror.stl')">מרור</button><button onclick="downloadURL('files/3d/passover/bowl-charoset.stl','passover-bowl-charoset.stl')">חרוסת</button><button onclick="downloadURL('files/3d/passover/bowl-karpas.stl','passover-bowl-karpas.stl')">כרפס</button><button onclick="downloadURL('files/3d/passover/bowl-chazeret.stl','passover-bowl-chazeret.stl')">חזרת</button></div></div></div>
+        <div class="embCard"><img src="files/3d/passover/matzah-box.png" alt="📦 קופסת מצות (גרסה ראשונה)" loading="lazy"><div><b>📦 קופסת מצות (גרסה ראשונה)</b><small>214×214×140 מ״מ · דפנות מחורצות · חיתוך U · מכסה עם ידית · למצה 200 מ״מ · לתצוגה והגשה בלבד, לא למגע ישיר עם אוכל (אוכל על נייר אפייה או מפית) · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/passover/matzah-box-body.stl','passover-matzah-box-body.stl')">קופסה</button><button onclick="downloadURL('files/3d/passover/matzah-box-lid.stl','passover-matzah-box-lid.stl')">מכסה</button></div></div></div>
+        <div class="embCard"><img src="files/3d/passover/matzah-press.png" alt="🫓 מגש לחיצת מצה (גרסה ראשונה)" loading="lazy"><div><b>🫓 מגש לחיצת מצה (גרסה ראשונה)</b><small>מגש עם שני עמודי ציר · זרוע לחיצה עגולה וקהה, בלי להב · סיכה נפרדת 4 מ״מ · לתצוגה והגשה בלבד, לא למגע ישיר עם אוכל (אוכל על נייר אפייה או מפית) · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/passover/press-tray.stl','passover-press-tray.stl')">מגש</button><button onclick="downloadURL('files/3d/passover/press-arm.stl','passover-press-arm.stl')">זרוע</button><button onclick="downloadURL('files/3d/passover/press-pin.stl','passover-press-pin.stl')">סיכה</button></div></div></div>
+        <div class="embCard"><img src="files/3d/passover/haggadah.png" alt="📖 מעמד הגדה (גרסה ראשונה)" loading="lazy"><div><b>📖 מעמד הגדה (גרסה ראשונה)</b><small>רוחב 280 מ״מ · שיפוע כ-55° · רגליים עם מוט · 2 מהדקי עמוד להדפסה · לתצוגה והגשה בלבד, לא למגע ישיר עם אוכל (אוכל על נייר אפייה או מפית) · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/passover/haggadah-stand.stl','passover-haggadah-stand.stl')">מעמד</button><button onclick="downloadURL('files/3d/passover/haggadah-clip.stl','passover-haggadah-clip.stl')">מהדק</button></div></div></div>
+        <div class="embCard"><img src="files/3d/passover/haggadah.png" alt="⭕ טבעת למפית (גרסה ראשונה)" loading="lazy"><div><b>⭕ טבעת למפית (גרסה ראשונה)</b><small>טבעת עם צלעות עדינות · לתצוגה והגשה בלבד, לא למגע ישיר עם אוכל (אוכל על נייר אפייה או מפית) · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/passover/napkin-ring.stl','passover-napkin-ring.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/passover/haggadah.png" alt="🍷 סימן לכוס (גרסה ראשונה)" loading="lazy"><div><b>🍷 סימן לכוס (גרסה ראשונה)</b><small>סימן מעוצב שנצמד לגבעול הכוס · ההתאמה לגבעול משתנה · לתצוגה והגשה בלבד, לא למגע ישיר עם אוכל (אוכל על נייר אפייה או מפית) · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/passover/glass-marker.stl','passover-glass-marker.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/passover/matzah-grid.png" alt="🔲 רשת לשבירת מצה מתקפלת (גרסה ראשונה)" loading="lazy"><div><b>🔲 רשת לשבירת מצה מתקפלת (גרסה ראשונה)</b><small>שני לוחות רשת 115×200 מ״מ עם ציר בהדפסה במקום · 248×200×8 מ״מ · בהתייחסות לתמונה הלוחות צרים יותר כדי להיכנס למיטה · לתצוגה והגשה בלבד, לא למגע ישיר עם אוכל (אוכל על נייר אפייה או מפית) · נדרשת הדפסת ניסיון</small><div class="embBtns"><button onclick="downloadURL('files/3d/passover/matzah-grid.stl','passover-matzah-grid.stl')">STL</button></div></div></div>
+      </details>
+      <details class="coll"><summary>🎤 מתקנים למיקרופונים <span class="cnt">15 קבצים</span></summary>
+        <div class="embCard"><img src="files/3d/mic/mic-stand-desk.png" alt="🎤 מעמד שולחני" loading="lazy"><div><b>🎤 מעמד שולחני</b><small>בסיס Ø110 · גובה 90 מ״מ · שם בולט בבסיס</small><div class="embBtns"><button onclick="downloadURL('files/3d/mic/mic-stand-desk.stl','mic-stand-desk.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/mic/mic-clamp-table.png" alt="🗜 קליפס לשולחן" loading="lazy"><div><b>🗜 קליפס לשולחן</b><small>עובי שולחן לפי פרמטר · בורג M8</small><div class="embBtns"><button onclick="downloadURL('files/3d/mic/mic-clamp-table.stl','mic-clamp-table.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/mic/mic-tripod-adapter.png" alt="📷 מתאם חצובה 1/4" loading="lazy"><div><b>📷 מתאם חצובה 1/4</b><small>אום בכיס משושה בכל צד</small><div class="embBtns"><button onclick="downloadURL('files/3d/mic/mic-tripod-adapter.stl','mic-tripod-adapter.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/mic/mic-cradle-handheld.png" alt="🎙 תא למיקרופון יד" loading="lazy"><div><b>🎙 תא למיקרופון יד</b><small>מיקרופון Ø38 מ״מ · נסגר בלחיצה</small><div class="embBtns"><button onclick="downloadURL('files/3d/mic/mic-cradle-handheld.stl','mic-cradle-handheld.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/mic/mic-cradle-desk.png" alt="🎙 תא למיקרופון שולחני" loading="lazy"><div><b>🎙 תא למיקרופון שולחני</b><small>מיקרופון Ø50 מ״מ · אותו תא עם קוטר אחר</small><div class="embBtns"><button onclick="downloadURL('files/3d/mic/mic-cradle-desk.stl','mic-cradle-desk.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/mic/mic-cradle-lav.png" alt="🔹 תא למשדר דש אלחוטי" loading="lazy"><div><b>🔹 תא למשדר דש אלחוטי</b><small>תא מלבני 46×30×22 מ״מ</small><div class="embBtns"><button onclick="downloadURL('files/3d/mic/mic-cradle-lav.stl','mic-cradle-lav.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/mic/mic-popfilter-arm.png" alt="💨 זרוע לפופ פילטר" loading="lazy"><div><b>💨 זרוע לפופ פילטר</b><small>חישוק Ø100 · מתחבר לעמוד</small><div class="embBtns"><button onclick="downloadURL('files/3d/mic/mic-popfilter-arm.stl','mic-popfilter-arm.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/mic/mic-cable-organizer.png" alt="🔌 מארגן כבלים" loading="lazy"><div><b>🔌 מארגן כבלים</b><small>3 קליפסים לכבל 6 מ״מ</small><div class="embBtns"><button onclick="downloadURL('files/3d/mic/mic-cable-organizer.stl','mic-cable-organizer.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/mic/mic-receiver-holder.png" alt="📱 מחזיק מקלט / טלפון" loading="lazy"><div><b>📱 מחזיק מקלט / טלפון</b><small>חריץ 75×12 מ״מ</small><div class="embBtns"><button onclick="downloadURL('files/3d/mic/mic-receiver-holder.stl','mic-receiver-holder.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/mic/mic-vintage-stand.png" alt="🎺 מעמד וינטאז׳" loading="lazy"><div><b>🎺 מעמד וינטאז׳</b><small>בסיס מדורג · עמוד עם צוואר מחורץ · שם בולט</small><div class="embBtns"><button onclick="downloadURL('files/3d/mic/mic-vintage-stand.stl','mic-vintage-stand.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/mic/mic-vintage-cradle.png" alt="🎙 תא וינטאז׳ למיקרופון יד" loading="lazy"><div><b>🎙 תא וינטאז׳ למיקרופון יד</b><small>טבעת עם שפה מתרחבת · מיקרופון Ø38 מ״מ</small><div class="embBtns"><button onclick="downloadURL('files/3d/mic/mic-vintage-cradle.stl','mic-vintage-cradle.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/mic/mic-deco-head.png" alt="🎤 מיקרופון דקורטיבי – ראש" loading="lazy"><div><b>🎤 מיקרופון דקורטיבי – ראש</b><small>רשת עם 13 חריצים · עמוד מרכזי</small><div class="embBtns"><button onclick="downloadURL('files/3d/mic/mic-deco-head.stl','mic-deco-head.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/mic/mic-deco-yoke.png" alt="🎤 מיקרופון דקורטיבי – מסגרת" loading="lazy"><div><b>🎤 מיקרופון דקורטיבי – מסגרת</b><small>מחזיקה את הראש · בורג M4×65</small><div class="embBtns"><button onclick="downloadURL('files/3d/mic/mic-deco-yoke.stl','mic-deco-yoke.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/mic/mic-deco-handle.png" alt="🎤 מיקרופון דקורטיבי – ידית" loading="lazy"><div><b>🎤 מיקרופון דקורטיבי – ידית</b><small>ידית מחורצת Ø26 · סיכה למעלה</small><div class="embBtns"><button onclick="downloadURL('files/3d/mic/mic-deco-handle.stl','mic-deco-handle.stl')">STL</button></div></div></div>
+        <div class="embCard"><img src="files/3d/mic/mic-deco-sign.png" alt="🎤 מיקרופון דקורטיבי – שלט שם" loading="lazy"><div><b>🎤 מיקרופון דקורטיבי – שלט שם</b><small>70×44 מ״מ · הכיתוב ניתן להחלפה</small><div class="embBtns"><button onclick="downloadURL('files/3d/mic/mic-deco-sign.stl','mic-deco-sign.stl')">STL</button></div></div></div>
+        <p class="hint">STL לכל חלק בנפרד, מוכן להדפסה על ה־A2. המידות הן הערכה לפי גדלים נפוצים – מדפיסים ניסיון לפני שימוש. הברגה: בורג 1/4 ואום, M4 ו־M8 נקנים בנפרד.</p>
       </details>
       <details class="coll"><summary>🔑 מחזיקי מפתחות <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
       <details class="coll"><summary>🏷 שלטים ושמות <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
@@ -294,6 +444,12 @@
       <details class="coll"><summary>🏢 לוגואים ומיתוג <span class="cnt">בקרוב</span></summary><p class="hint">הקבצים יתווספו כאן.</p></details>
     </div>
     <div id="panelCol" style="display:none">
+      <details class="coll" open>
+        <summary>📲 כרטיס QR / NFC <span class="cnt">2 תבניות</span></summary>
+        <p class="hint">כרטיס שמחבר את המתנה לסרטון, ברכה או מיני־אתר. בגב מדביקים את ה־QR שלך.</p>
+        <button onclick="nfcFront()">📲 כרטיס – חזית (NFC)</button>
+        <button onclick="nfcBack()">🔳 כרטיס – גב עם מקום ל־QR</button>
+      </details>
       <details class="coll" open>
         <summary>🍎 יום המורה / יום המחנך <span class="cnt">18 תבניות</span></summary>
         <div class="sub">💊 סגנון "רקחתי לך"</div>
@@ -438,6 +594,26 @@
         <button onclick="gPattern(PURIM_CFG)">🎉 דף דוגמה A4</button>
       </details>
       <details class="coll">
+        <summary>🌸 יום האישה ופורים 2027 <span class="cnt">6 תבניות</span></summary>
+        <button onclick="gMug(WOMENS_CFG)">☕ כוס</button>
+        <button onclick="gPouch(WOMENS_CFG)">👝 פאוץ'</button>
+        <button onclick="gCard(WOMENS_CFG)">💌 כרטיס</button>
+        <button onclick="gSticker(WOMENS_CFG)">🏷 מדבקה</button>
+        <button onclick="gKey(WOMENS_CFG)">🔑 מחזיק מפתחות</button>
+        <button onclick="gPattern(WOMENS_CFG)">🖼 דף דוגמה</button>
+      </details>
+      <details class="coll">
+        <summary>🤍 מיתוג שקט (שמנת ומרווה) <span class="cnt">8 תבניות</span></summary>
+        <button onclick="gMug(QUIET_CFG)">☕ כוס</button>
+        <button onclick="gPouch(QUIET_CFG)">👝 פאוץ'</button>
+        <button onclick="gCard(QUIET_CFG)">💌 כרטיס</button>
+        <button onclick="gSticker(QUIET_CFG)">🏷 מדבקה</button>
+        <button onclick="gKey(QUIET_CFG)">🔑 מחזיק מפתחות</button>
+        <button onclick="gPattern(QUIET_CFG)">🖼 דף דוגמה</button>
+        <button onclick="committeeQuote()">📄 הצעת מחיר לוועד עובדים</button>
+        <button onclick="committeeCatalog()">📚 מיני־קטלוג לוועד</button>
+      </details>
+      <details class="coll">
         <summary>🍄 מוס ופטריות <span class="cnt">6 תבניות</span></summary>
         <button onclick="gMug(TREND_CFGS.moss)">☕ כוס</button>
         <button onclick="gPouch(TREND_CFGS.moss)">👝 פאוץ'</button>
@@ -524,6 +700,15 @@
         <button onclick="gPattern(TREND_CFGS.mati)">🖼 דף דוגמה</button>
       </details>
       <p class="hint">קולקציות נוספות (חגים, אירועים) יתווספו כאן.</p>
+    </div>
+    <div id="panelPaper" style="display:none">
+      <h3 style="margin-top:0">🖨 דפי A4 – הדפסת דיו</h3>
+      <p class="hint">סוגי הדפים להדפסה, עם התבניות והמחירים של כל סוג</p>
+      <details class="coll"><summary>📄 דף 120 גרם <span class="cnt">בקרוב</span></summary><p class="hint">דפי A4 להדפסת דיו על נייר 120 גרם. התבניות והמחירים יתווספו כאן.</p></details>
+      <details class="coll"><summary>📄 דף 180 גרם <span class="cnt">בקרוב</span></summary><p class="hint">דפי A4 להדפסת דיו על נייר 180 גרם. התבניות והמחירים יתווספו כאן.</p></details>
+      <details class="coll"><summary>📄 דף 260 גרם <span class="cnt">בקרוב</span></summary><p class="hint">דפי A4 להדפסת דיו על נייר 260 גרם. התבניות והמחירים יתווספו כאן.</p></details>
+      <details class="coll"><summary>🏷 דף מדבקה פוטו <span class="cnt">בקרוב</span></summary><p class="hint">דפי A4 מדבקה פוטו. התבניות והמחירים יתווספו כאן.</p></details>
+      <details class="coll"><summary>🔍 דף מדבקה שקופה <span class="cnt">בקרוב</span></summary><p class="hint">דפי A4 מדבקה שקופה. התבניות והמחירים יתווספו כאן.</p></details>
     </div>
     <div id="panelGen">
     <h3>תבנית מהירה</h3>
@@ -776,6 +961,8 @@ const PALETTES = [
   {name:'מוס ופטריות',      bg:'#F1EEDF', primary:'#55663A', accent:'#B5532E', title:'#2F3A1E', text:'#3A3F2C', light:'#FFFFFF', onAccent:'#FFFFFF'},
   {name:'משבצות צבעוניות',  bg:'#FFF4F8', primary:'#E0457B', accent:'#FF6B2C', title:'#2B3BB8', text:'#2A2540', light:'#FFFFFF', onAccent:'#FFFFFF'},
   {name:'אבקת פיות',        bg:'#F7F0FC', primary:'#B48FD9', accent:'#B8901C', title:'#5B3A8C', text:'#4A3D5C', light:'#FFFFFF', onAccent:'#FFFFFF'},
+  {name:'יום האישה ופורים', bg:'#FFF5F8', primary:'#C2548B', accent:'#C9A227', title:'#6B1F4B', text:'#4A2A3E', light:'#FFFFFF', onAccent:'#FFFFFF'},
+  {name:'מיתוג שקט',      bg:'#F6F0E6', primary:'#E8D9BC', accent:'#7D8F69', title:'#4A4234', text:'#5A5246', light:'#FFFDF8', onAccent:'#FFFFFF'},
   {name:'נקודות שמחות',     bg:'#FFFBF2', primary:'#F2545B', accent:'#2F7DE1', title:'#1F2A44', text:'#2B2B2B', light:'#FFFFFF', onAccent:'#FFFFFF'},
   {name:'יווני – סנטוריני',   bg:'#F7FAFD', primary:'#1D4E9E', accent:'#C9A227', title:'#123A7A', text:'#1E2B44', light:'#FFFFFF', onAccent:'#FFFFFF'},
   {name:'יווני – כרתים', bg:'#F6F0E3', primary:'#6B7B3A', accent:'#C0603A', title:'#3E4A1F', text:'#3B3426', light:'#FFFDF7', onAccent:'#FFFFFF'},
@@ -1801,7 +1988,7 @@ async function sCard(){
 }
 
 function showTab(t){
-  [['gen','Gen'],['col','Col'],['pub','Pub'],['3d','3d'],['laser','Laser'],['emb','Emb']].forEach(([k,n])=>{
+  [['gen','Gen'],['col','Col'],['pub','Pub'],['3d','3d'],['laser','Laser'],['emb','Emb'],['paper','Paper']].forEach(([k,n])=>{
     document.getElementById('panel'+n).style.display = t===k?'block':'none';
     document.getElementById('tab'+n).classList.toggle('on', t===k);
   });
@@ -2454,6 +2641,32 @@ async function pmLabel(){
 }
 
 
+
+// ================= כרטיס QR / NFC =================
+function nfcWaves(x,y,sz){
+  [1,2,3].forEach(function(i){var r=sz*i/3;
+    R(new fabric.Path('M '+(x+r*0.7)+' '+(y-r*0.7)+' A '+r+' '+r+' 0 0 1 '+(x+r*0.7)+' '+(y+r*0.7),{fill:'',stroke:'#C9A227',strokeWidth:Math.max(6,sz*0.07),strokeLineCap:'round',role:'frame',opacity:1-0.2*i}));});
+}
+async function nfcFront(){
+  startP(0,1004,650,'bg');
+  R(new fabric.Rect({left:20,top:20,width:964,height:610,fill:'',stroke:'#C9A227',strokeWidth:6,role:'frame',rx:36,ry:36}));
+  nfcWaves(790,325,150);
+  await T('קרבי את הטלפון',78,'Secular One','title',150,{left:420,width:760,textAlign:'right'});
+  await T('וגלי את ההפתעה 💛',58,'Heebo','accent',270,{left:420,width:760,textAlign:'right',fontWeight:'bold'});
+  await T('סרטון אישי · ברכה · מיני־אתר',40,'Heebo','text',380,{left:420,width:760,textAlign:'right'});
+  await T('GiftByTami · 054-5413900',34,'Heebo','text',545,{left:502,width:900,opacity:0.65});
+  finishTpl();
+}
+async function nfcBack(){
+  startP(0,1004,650,'bg');
+  R(new fabric.Rect({left:20,top:20,width:964,height:610,fill:'',stroke:'#C9A227',strokeWidth:6,role:'frame',rx:36,ry:36}));
+  R(new fabric.Rect({left:252,top:325,width:420,height:420,originX:'center',originY:'center',stroke:'#C9A227',strokeWidth:5,strokeDashArray:[18,12],rx:18,ry:18,role:'light'}));
+  await T('QR כאן',64,'Heebo','text',285,{left:252,width:380,opacity:0.35,fontWeight:'bold'});
+  await T('סרקי אותי',80,'Secular One','title',130,{left:700,width:520,textAlign:'center'});
+  await T('או קרבי את הטלפון\nלכרטיס הקודם',44,'Heebo','text',270,{left:700,width:520,textAlign:'center',lineHeight:1.4});
+  await T('Giftbytami.com',40,'Heebo','accent',470,{left:700,width:520,fontWeight:'bold'});
+  finishTpl();
+}
 // ================= קולקציות 2027 =================
 const rng = seed => ()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
 const svgWrap = (w,h,body) => 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${body}</svg>`);
@@ -2500,6 +2713,47 @@ function dotsSVG(w,h,seed,u){
     const cx=x+(row%2)*sp*0.5+(r()-0.5)*sp*0.25, cy=y+(r()-0.5)*sp*0.25, k=(9+r()*18)*u;
     s+=`<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${k.toFixed(1)}" fill="${cols[Math.floor(r()*cols.length)]}"/>`; }
   return svgWrap(w,h,s);
+}
+
+function womensSVG(w,h,seed,u){
+  const r=rng(seed); let s=`<rect width="${w}" height="${h}" fill="#FFF5F8"/>`;
+  const cols=['#C2548B','#E7A3C4','#C9A227','#8E3A6B','#F3C6DA'];
+  const n=Math.ceil(w*h/(7000*u*u));
+  for(let i=0;i<n;i++){const x=r()*w,y=r()*h,c=cols[Math.floor(r()*cols.length)],k=6*u+r()*9*u;
+    if(r()<0.6){for(let a=0;a<5;a++){const an=a*72*Math.PI/180;s+=`<circle cx="${(x+Math.cos(an)*k).toFixed(1)}" cy="${(y+Math.sin(an)*k).toFixed(1)}" r="${(k*0.8).toFixed(1)}" fill="${c}" opacity=".85"/>`;}
+      s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(k*0.55).toFixed(1)}" fill="#C9A227"/>`;}
+    else s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(k*0.35).toFixed(1)}" fill="${c}"/>`;}
+  return svgWrap(w,h,s);
+}
+function quietSVG(w,h,seed,u){
+  const r=rng(seed); let s=`<rect width="${w}" height="${h}" fill="#F6F0E6"/>`;
+  const cols=['#E8D9BC','#D9C7A3','#7D8F69','#EFE6D2','#C9B48A'];
+  const g=120*u;
+  for(let y=0;y<h+g;y+=g)for(let x=0;x<w+g;x+=g){const c=cols[Math.floor(r()*cols.length)];
+    s+=`<circle cx="${(x+(r()-0.5)*g*0.3).toFixed(1)}" cy="${(y+(r()-0.5)*g*0.3).toFixed(1)}" r="${(g*(0.12+r()*0.18)).toFixed(1)}" fill="${c}" opacity=".7"/>`;}
+  return svgWrap(w,h,s);
+}
+const WOMENS_CFG={pal:'יום האישה ופורים', svg:womensSVG, seed:91, font:'Suez One', icon:'🌸', mugSub:'יום האישה שמח 🌸', mugB:'את\nמיוחדת 🌸', pouchSub:'מתנה קטנה בשבילך 🌸', cardTitle:'יום האישה שמח', stickerTitle:'לך 🌸'};
+const QUIET_CFG={pal:'מיתוג שקט', svg:quietSVG, seed:93, font:'Frank Ruhl Libre', icon:'🤍', mugSub:'תודה על היום-יום 🤍', mugB:'פשוט\nתודה', pouchSub:'מתנה מכל הלב 🤍', cardTitle:'תודה', stickerTitle:'תודה 🤍'};
+async function committeeQuote(){
+  gStart(QUIET_CFG,2480,3508,'bg'); await patImg(QUIET_CFG,0,0,2480,260);
+  await T('הצעת מחיר – מתנות לעובדים',150,'Frank Ruhl Libre','title',420,{left:1240,width:2100,fontWeight:'bold'});
+  await T('לוועד העובדים של: ____________________',70,'Heebo','text',640,{left:1240,width:2100});
+  panel(1240,1500,2100,1250,50);
+  await T('מוצר: ____________________\nכמות: ______   מחיר ליחידה: ______\nמיתוג / לוגו: ____________\nסה״כ כולל מע״מ: ______',70,'Heebo','text',1500,{left:1240,width:1900,textAlign:'right',lineHeight:1.9});
+  await T('⏰ תאריך אספקה מבוקש: ____________\nמומלץ להזמין שבועיים מראש',68,'Heebo','accent',2420,{left:1240,width:2000,fontWeight:'bold',lineHeight:1.5});
+  await T('GiftByTami · מתנות מיוחדות לאירועים מדוברים\n054-5413900 · Giftbytami.com',56,'Heebo','text',3250,{left:1240,width:2100,opacity:0.7});
+  finishTpl();
+}
+async function committeeCatalog(){
+  gStart(QUIET_CFG,2480,3508,'bg'); await patImg(QUIET_CFG,0,0,2480,260);
+  await T('מיני־קטלוג מתנות לוועד',150,'Frank Ruhl Libre','title',420,{left:1240,width:2100,fontWeight:'bold'});
+  for(let k=0;k<4;k++){const col=k%2,row=Math.floor(k/2),cx=col?1800:680,cy=row?2420:1300;
+    panel(cx,cy,980,900,50);
+    await T('תמונת מוצר '+(k+1),64,'Heebo','text',cy-80,{left:cx,width:860,opacity:0.5});
+    await T('שם המוצר · ₪ מחיר',58,'Heebo','title',cy+260,{left:cx,width:860,fontWeight:'bold'});}
+  await T('הזמנה עד שבועיים לפני התאריך · 054-5413900 · Giftbytami.com',58,'Heebo','text',3250,{left:1240,width:2200,opacity:0.7});
+  finishTpl();
 }
 const TREND_CFGS = {
   moss:  {pal:'מוס ופטריות', svg:mossSVG, seed:51, font:'Suez One', icon:'🍄', mugSub:'קסם של יער 🌿', mugB:'לאט לאט,\nכמו טחב ירוק 🍄', pouchSub:'יער קטן משלי 🍄', cardTitle:'קסם של יער', stickerTitle:'תודה 🍄'},
